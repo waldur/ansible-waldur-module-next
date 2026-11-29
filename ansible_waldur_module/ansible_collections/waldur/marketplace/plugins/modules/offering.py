@@ -739,7 +739,6 @@ EXAMPLES = """
         description: A sample description created by Ansible.
         article_code: string-value
         max_amount: 123
-        archived: true
         billing_mode: inherit
         unit_price: '12.34'
         unit: month
@@ -975,7 +974,6 @@ EXAMPLES = """
         description: A sample description created by Ansible.
         article_code: string-value
         max_amount: 123
-        archived: true
         billing_mode: inherit
         unit_price: '12.34'
         unit: month
