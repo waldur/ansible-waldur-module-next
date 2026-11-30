@@ -623,6 +623,7 @@ EXAMPLES = """
         enable_resource_access_subnets: true
         conceal_subnet_restricted_resources: true
         resource_projects_limit_policy: null
+        limit_decrease_policy: null
         renewal_limit_decrease_policy: null
         auto_ok_resource_projects: true
         resource_projects_limits_required: true
@@ -859,6 +860,7 @@ EXAMPLES = """
         enable_resource_access_subnets: true
         conceal_subnet_restricted_resources: true
         resource_projects_limit_policy: null
+        limit_decrease_policy: null
         renewal_limit_decrease_policy: null
         auto_ok_resource_projects: true
         resource_projects_limits_required: true
@@ -1912,6 +1914,11 @@ resource:
           sample: true
         resource_projects_limit_policy:
           description: 'How parent resource limits are enforced on child resource projects: ''none'' (accepted as-is, default), ''per_project'' (each resource project limit must be within the parent resource limit), or ''aggregate'' (the sum of all resource project limits must be within the parent limit).'
+          type: str
+          returned: always
+          sample: null
+        limit_decrease_policy:
+          description: 'What lowering a prepaid limit outside a renewal does with the value already paid for the rest of the term: ''credit'' (the difference is credited for the months left, default) or ''stretch_paid_term'' (nothing is credited and the end date moves out: the days left x the old limit / the new limit, from the day the new limits apply, at most by the components'' maximum renewal duration). Staff only.'
           type: str
           returned: always
           sample: null

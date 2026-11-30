@@ -1120,6 +1120,11 @@ resources:
           type: str
           returned: always
           sample: null
+        limit_decrease_policy:
+          description: 'What lowering a prepaid limit outside a renewal does with the value already paid for the rest of the term: ''credit'' (the difference is credited for the months left, default) or ''stretch_paid_term'' (nothing is credited and the end date moves out: the days left x the old limit / the new limit, from the day the new limits apply, at most by the components'' maximum renewal duration). Staff only.'
+          type: str
+          returned: always
+          sample: null
         renewal_limit_decrease_policy:
           description: 'What a renewal that only lowers prepaid limits does with the value already paid for the rest of the current term: ''no_credit'' (the lower limits apply at once and the extension starts at the current end date, default) or ''stretch_paid_term'' (the value is spread over the lower limits, so the paid-up period lasts longer, and the extension starts when it runs out). Neither refunds or credits anything.'
           type: str
