@@ -609,6 +609,7 @@ EXAMPLES = """
         - string-value
         enable_purchase_order_upload: true
         require_purchase_order_upload: true
+        include_purchase_orders_in_operator_report: true
         conceal_billing_data: true
         create_orders_on_resource_option_change: true
         enable_resource_end_date_change_requests: true
@@ -844,6 +845,7 @@ EXAMPLES = """
         - string-value
         enable_purchase_order_upload: true
         require_purchase_order_upload: true
+        include_purchase_orders_in_operator_report: true
         conceal_billing_data: true
         create_orders_on_resource_option_change: true
         enable_resource_end_date_change_requests: true
@@ -1845,6 +1847,11 @@ resource:
           sample: true
         require_purchase_order_upload:
           description: If set to True, users will be required to upload purchase orders.
+          type: bool
+          returned: always
+          sample: true
+        include_purchase_orders_in_operator_report:
+          description: If set to True, the weekly operator report lists this offering's orders with a purchase order and attaches the documents. Only staff can change this option.
           type: bool
           returned: always
           sample: true

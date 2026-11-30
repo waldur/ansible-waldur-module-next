@@ -1055,6 +1055,11 @@ resources:
           type: bool
           returned: always
           sample: true
+        include_purchase_orders_in_operator_report:
+          description: If set to True, the weekly operator report lists this offering's orders with a purchase order and attaches the documents. Only staff can change this option.
+          type: bool
+          returned: always
+          sample: true
         conceal_billing_data:
           description: If set to True, pricing and components tab would be concealed.
           type: bool

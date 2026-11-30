@@ -1337,11 +1337,11 @@ RUNNER_CONTEXT = {
     "attribute_param_names": [
         "image",
         "security_groups",
-        "ssh_public_key",
+        "availability_zone",
         "data_volume_type",
         "system_volume_type",
         "flavor",
-        "availability_zone",
+        "ssh_public_key",
         "config_drive",
         "connect_directly_to_external_network",
         "data_volume_size",
