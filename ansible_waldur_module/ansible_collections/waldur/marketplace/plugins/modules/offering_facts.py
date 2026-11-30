@@ -2322,6 +2322,72 @@ resources:
       type: bool
       returned: always
       sample: true
+    supplier_details:
+      description: The provider organization's contact details (name, address, phone, email, VAT and registration numbers, contact details), with only the fields that are set. The service provider chooses to show them to every signed-in user who can see its offerings; null when it does not, and for anonymous visitors.
+      type: dict
+      returned: always
+      sample: {}
+      contains:
+        name:
+          description: Name
+          type: str
+          returned: always
+          sample: My-Awesome-offering
+        address:
+          description: Address
+          type: str
+          returned: always
+          sample: string-value
+        street:
+          description: Street
+          type: str
+          returned: always
+          sample: string-value
+        house_nr:
+          description: House nr
+          type: str
+          returned: always
+          sample: string-value
+        city:
+          description: City
+          type: str
+          returned: always
+          sample: string-value
+        postal:
+          description: Postal
+          type: str
+          returned: always
+          sample: string-value
+        country:
+          description: Country
+          type: str
+          returned: always
+          sample: string-value
+        phone_number:
+          description: Phone number
+          type: str
+          returned: always
+          sample: +1-202-555-0104
+        email:
+          description: Email
+          type: str
+          returned: always
+          sample: alice@example.com
+        vat_code:
+          description: VAT number
+          type: str
+          returned: always
+          sample: string-value
+        registration_code:
+          description: Company registration number
+          type: str
+          returned: always
+          sample: string-value
+        contact_details:
+          description: Contact details
+          type: str
+          returned: always
+          sample: string-value
     config_drive_default:
       description: Config drive default
       type: bool

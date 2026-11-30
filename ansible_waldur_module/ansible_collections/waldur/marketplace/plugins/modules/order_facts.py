@@ -546,12 +546,12 @@ resources:
       returned: always
       sample: string-value
     old_cost_estimate:
-      description: Cost estimate for the old limits, snapshotted when the order was created.
+      description: Cost estimate for the old limits, snapshotted when the order was created. 0 for a limit change of prepaid components quoted on the order, whose new_cost_estimate is what it charges.
       type: float
       returned: always
       sample: 123.45
     new_cost_estimate:
-      description: New cost estimate
+      description: Cost estimate for the new limits. For a renewal it is what the order charges. For a limit change of prepaid components quoted on the order (attributes.cost_lines) it is the one-off prepaid charge plus the estimated change of the recurring cost of the other components; old_cost_estimate is then 0.
       type: str
       returned: always
       sample: '12.34'
