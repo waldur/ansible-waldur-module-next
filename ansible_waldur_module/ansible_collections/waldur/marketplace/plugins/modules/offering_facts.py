@@ -975,6 +975,11 @@ resources:
           type: bool
           returned: always
           sample: true
+        is_order_start_date_required:
+          description: If set to True, orders for new resources must carry a start date. Takes effect only when ENABLE_ORDER_START_DATE is enabled.
+          type: bool
+          returned: always
+          sample: true
         latest_date_for_resource_termination:
           description: 'If set, it will be used as a latest date for resource termination. Format: YYYY-MM-DD'
           type: str

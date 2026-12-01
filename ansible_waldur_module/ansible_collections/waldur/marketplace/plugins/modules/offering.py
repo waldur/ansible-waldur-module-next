@@ -591,6 +591,7 @@ EXAMPLES = """
         max_resource_termination_offset_in_days: 123
         default_resource_termination_offset_in_days: 123
         is_resource_termination_date_required: true
+        is_order_start_date_required: true
         latest_date_for_resource_termination: string-value
         auto_approve_in_service_provider_projects: true
         disable_autoapprove: true
@@ -828,6 +829,7 @@ EXAMPLES = """
         max_resource_termination_offset_in_days: 123
         default_resource_termination_offset_in_days: 123
         is_resource_termination_date_required: true
+        is_order_start_date_required: true
         latest_date_for_resource_termination: string-value
         auto_approve_in_service_provider_projects: true
         disable_autoapprove: true
@@ -1769,6 +1771,11 @@ resource:
           sample: 123
         is_resource_termination_date_required:
           description: If set to True, resource termination date is required
+          type: bool
+          returned: always
+          sample: true
+        is_order_start_date_required:
+          description: If set to True, orders for new resources must carry a start date. Takes effect only when ENABLE_ORDER_START_DATE is enabled.
           type: bool
           returned: always
           sample: true
