@@ -1078,10 +1078,15 @@ resource:
           returned: always
           sample: true
         auto_approved_by_rule_uuid:
-          description: Auto approved by rule UUID
+          description: 'The auto-approval rule that approved the order: the project''s or the organization''s, as auto_approved_by_rule_scope says.'
           type: str
           returned: always
           sample: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+        auto_approved_by_rule_scope:
+          description: 'Whose auto-approval rule approved the order: ''project'' or ''customer''; null when no rule did.'
+          type: str
+          returned: always
+          sample: null
         auto_approved_cost_limit_snapshot:
           description: Auto approved cost limit snapshot
           type: str
@@ -1631,10 +1636,15 @@ resource:
           returned: always
           sample: true
         auto_approved_by_rule_uuid:
-          description: Auto approved by rule UUID
+          description: 'The auto-approval rule that approved the order: the project''s or the organization''s, as auto_approved_by_rule_scope says.'
           type: str
           returned: always
           sample: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+        auto_approved_by_rule_scope:
+          description: 'Whose auto-approval rule approved the order: ''project'' or ''customer''; null when no rule did.'
+          type: str
+          returned: always
+          sample: null
         auto_approved_cost_limit_snapshot:
           description: Auto approved cost limit snapshot
           type: str

@@ -164,6 +164,10 @@ options:
         type: str
         required: true
         description: The name or UUID of the subnet.
+      external_network:
+        type: str
+        required: false
+        description: Backend ID of the external network a new floating IP is allocated from. It must be the uplink of a router connected to the subnet. When omitted, the uplink of the router on the subnet's gateway IP is used, falling back to the tenant's external network.
   system_volume_size:
     type: int
     required: false
@@ -291,6 +295,7 @@ EXAMPLES = """
       - url: string-value
         ip_address: 192.168.42.50
         subnet: Subnet name or UUID
+        external_network: string-value
       system_volume_size: 123
       system_volume_type: System volume type name or UUID
       data_volume_size: 123
@@ -1335,9 +1340,9 @@ RUNNER_CONTEXT = {
     "update_url": None,
     "update_fields": ["description", "name"],
     "attribute_param_names": [
+        "availability_zone",
         "security_groups",
         "system_volume_type",
-        "availability_zone",
         "ssh_public_key",
         "image",
         "data_volume_type",
@@ -1544,7 +1549,7 @@ RUNNER_CONTEXT = {
             "compare_key": "floating_ips",
             "maps_to": None,
             "wrap_in_object": True,
-            "idempotency_keys": ["ip_address", "subnet", "url"],
+            "idempotency_keys": ["external_network", "ip_address", "subnet", "url"],
             "defaults_map": {},
         },
     },

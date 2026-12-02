@@ -668,6 +668,7 @@ EXAMPLES = """
         emit_display_name: false
         emit_waldur_username: false
         enable_issues_for_membership_changes: true
+        ticket_description_format: text
         deployment_mode: self_managed
         flavors_regex: string-value
         openstack_offering_uuid_list:
@@ -906,6 +907,7 @@ EXAMPLES = """
         emit_display_name: false
         emit_waldur_username: false
         enable_issues_for_membership_changes: true
+        ticket_description_format: text
         deployment_mode: self_managed
         flavors_regex: string-value
         openstack_offering_uuid_list:
@@ -2139,6 +2141,11 @@ resource:
           type: bool
           returned: always
           sample: true
+        ticket_description_format:
+          description: How a create-order ticket describes the request. 'text' (default) writes a line per option; 'yaml' writes the order, organization, project, resource and every option as one YAML document, with a Kubernetes cluster's sites named and the project's tenants there listed.
+          type: str
+          returned: always
+          sample: text
         deployment_mode:
           description: Rancher deployment mode
           type: str

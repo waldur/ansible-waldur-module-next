@@ -1340,6 +1340,11 @@ resources:
           type: bool
           returned: always
           sample: true
+        ticket_description_format:
+          description: How a create-order ticket describes the request. 'text' (default) writes a line per option; 'yaml' writes the order, organization, project, resource and every option as one YAML document, with a Kubernetes cluster's sites named and the project's tenants there listed.
+          type: str
+          returned: always
+          sample: text
         deployment_mode:
           description: Rancher deployment mode
           type: str
