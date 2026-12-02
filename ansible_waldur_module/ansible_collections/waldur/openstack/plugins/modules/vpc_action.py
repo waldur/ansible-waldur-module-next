@@ -235,6 +235,16 @@ resource:
       type: str
       returned: always
       sample: ''
+    default_external_network_id:
+      description: 'Backend ID of the provider''s default external network for the tenant''s organization on this cloud: the organization''s own default, else the cloud''s. A router uplink on this network is used for automatic floating IPs even when it is not shared.'
+      type: str
+      returned: always
+      sample: string-value
+    default_external_network_source:
+      description: 'Where default_external_network_id comes from: ''organization'' (the organization''s own default on this cloud), ''cloud'' (the cloud''s default) or null when neither is set.'
+      type: str
+      returned: always
+      sample: null
     user_username:
       description: Username of the tenant user
       type: str
