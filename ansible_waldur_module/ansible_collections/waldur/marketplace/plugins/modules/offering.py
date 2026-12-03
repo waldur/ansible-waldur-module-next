@@ -2247,7 +2247,7 @@ resource:
           returned: always
           sample: true
         slurm_periodic_policy_enabled:
-          description: Enable SLURM periodic usage policy configuration. When enabled, allows configuring QoS-based threshold enforcement, carryover logic, and fairshare decay for site-agent managed SLURM offerings.
+          description: Enable SLURM periodic usage policy configuration. When enabled, allows configuring QoS-based threshold enforcement, carryover logic, and raw usage resets for site-agent managed SLURM offerings.
           type: bool
           returned: always
           sample: false
