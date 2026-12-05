@@ -1056,6 +1056,21 @@ resource:
       type: str
       returned: always
       sample: string-value
+    is_service_provider:
+      description: Is service provider
+      type: bool
+      returned: always
+      sample: true
+    service_provider:
+      description: Service provider URL
+      type: str
+      returned: always
+      sample: https://api.example.com/api/service-provider/a1b2c3d4-e5f6-7890-abcd-ef1234567890/
+    service_provider_uuid:
+      description: Service provider UUID
+      type: str
+      returned: always
+      sample: a1b2c3d4-e5f6-7890-abcd-ef1234567890
     payment_profiles:
       description: A list of payment profiles items.
       type: list
@@ -1138,21 +1153,6 @@ resource:
       type: bool
       returned: always
       sample: true
-    is_service_provider:
-      description: Is service provider
-      type: bool
-      returned: always
-      sample: true
-    service_provider:
-      description: Service provider URL
-      type: str
-      returned: always
-      sample: https://api.example.com/api/service-provider/a1b2c3d4-e5f6-7890-abcd-ef1234567890/
-    service_provider_uuid:
-      description: Service provider UUID
-      type: str
-      returned: always
-      sample: a1b2c3d4-e5f6-7890-abcd-ef1234567890
     billing_price_estimate:
       description: Billing price estimate
       type: dict
