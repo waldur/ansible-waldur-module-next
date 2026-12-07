@@ -576,6 +576,12 @@ EXAMPLES = """
         max_renewal_duration: 123
         renewal_duration_step: 123
       plugin_options:
+        releases_enabled: true
+        release_label: string-value
+        release_required: true
+        release_upgrade_policy: none
+        release_allow_downgrade: true
+        release_minimum_stability: stable
         account_scope: null
         username_generation_policy: null
         username_anonymized_prefix: string-value
@@ -815,6 +821,12 @@ EXAMPLES = """
         max_renewal_duration: 123
         renewal_duration_step: 123
       plugin_options:
+        releases_enabled: true
+        release_label: string-value
+        release_required: true
+        release_upgrade_policy: none
+        release_allow_downgrade: true
+        release_minimum_stability: stable
         account_scope: null
         username_generation_policy: null
         username_anonymized_prefix: string-value
@@ -1706,6 +1718,36 @@ resource:
       returned: always
       sample: {}
       contains:
+        releases_enabled:
+          description: 'If set to True, the offering publishes releases: an order may name one, and a resource may move to another under the rules below.'
+          type: bool
+          returned: always
+          sample: true
+        release_label:
+          description: What the UI calls a release, such as 'Platform version'. 'Release' when empty.
+          type: str
+          returned: always
+          sample: string-value
+        release_required:
+          description: If set to True, an order must name a release.
+          type: bool
+          returned: always
+          sample: true
+        release_upgrade_policy:
+          description: 'Which releases a resource may move to: none; patch, within its major.minor; minor, within its major version; or any. Any when omitted.'
+          type: str
+          returned: always
+          sample: none
+        release_allow_downgrade:
+          description: If set to True, a resource may also move to an earlier release.
+          type: bool
+          returned: always
+          sample: true
+        release_minimum_stability:
+          description: 'The least stable release that may be ordered or moved to: stable, rc, beta or alpha. Stable when omitted.'
+          type: str
+          returned: always
+          sample: stable
         account_scope:
           description: 'Where accounts are held: ''offering'' keeps one account per offering (the historical behavior); ''provider'' shares one account per user across the provider''s offerings.'
           type: str

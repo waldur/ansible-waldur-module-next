@@ -2112,6 +2112,27 @@ resource:
       type: dict
       returned: always
       sample: '********'
+    offering_release_settings:
+      description: Offering release settings
+      type: dict
+      returned: always
+      sample: {}
+      contains:
+        enabled:
+          description: Enabled
+          type: bool
+          returned: always
+          sample: true
+        label:
+          description: What the offering calls a release.
+          type: str
+          returned: always
+          sample: string-value
+        upgrade_policy:
+          description: Upgrade policy
+          type: str
+          returned: always
+          sample: none
 commands:
   description: A list of HTTP requests that were made (or would be made in check mode) to execute the task.
   type: list
