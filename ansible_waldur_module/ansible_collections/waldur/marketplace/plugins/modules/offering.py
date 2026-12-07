@@ -740,6 +740,7 @@ EXAMPLES = """
           username_reconciliation_enabled: true
           preserve_unmanaged_backend_users: true
           omit_anomalous_usage_components: true
+          release_changes_enabled: true
       vendor_details: string-value
       getting_started: string-value
       integration_guide: string-value
@@ -985,6 +986,7 @@ EXAMPLES = """
           username_reconciliation_enabled: true
           preserve_unmanaged_backend_users: true
           omit_anomalous_usage_components: true
+          release_changes_enabled: true
       vendor_details: string-value
       getting_started: string-value
       integration_guide: string-value
@@ -2907,6 +2909,11 @@ resource:
               sample: true
             omit_anomalous_usage_components:
               description: Report usage without a decreasing component instead of withholding the whole report.
+              type: bool
+              returned: always
+              sample: true
+            release_changes_enabled:
+              description: 'Carry out the offering''s releases: create a resource on the release its order names and move it to another release. Takes effect only with an order-processing backend that supports release changes; the agent then reports the release_changes capability, which lets the offering publish releases.'
               type: bool
               returned: always
               sample: true
