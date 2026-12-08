@@ -577,8 +577,6 @@ EXAMPLES = """
         renewal_duration_step: 123
       plugin_options:
         releases_enabled: true
-        release_label: string-value
-        release_required: true
         release_upgrade_policy: none
         release_allow_downgrade: true
         release_minimum_stability: stable
@@ -823,8 +821,6 @@ EXAMPLES = """
         renewal_duration_step: 123
       plugin_options:
         releases_enabled: true
-        release_label: string-value
-        release_required: true
         release_upgrade_policy: none
         release_allow_downgrade: true
         release_minimum_stability: stable
@@ -1721,17 +1717,7 @@ resource:
       sample: {}
       contains:
         releases_enabled:
-          description: 'If set to True, the offering publishes releases: an order may name one, and a resource may move to another under the rules below.'
-          type: bool
-          returned: always
-          sample: true
-        release_label:
-          description: What the UI calls a release, such as 'Platform version'. 'Release' when empty.
-          type: str
-          returned: always
-          sample: string-value
-        release_required:
-          description: If set to True, an order must name a release.
+          description: 'If set to True, the offering publishes releases: an order may name one through the offering''s release option, and a resource may move to another under the rules below.'
           type: bool
           returned: always
           sample: true
