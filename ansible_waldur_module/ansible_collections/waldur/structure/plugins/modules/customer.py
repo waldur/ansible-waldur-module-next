@@ -17,7 +17,7 @@ DOCUMENTATION = """
 ---
 module: customer
 short_description: Manage customer resources.
-description: 'When the resource already exists, the following fields can be updated: abbreviation, access_subnets, accounting_start_date, address, agreement_number, apartment_nr, archived, backend_id, bank_account, bank_name, blocked, city, contact_details, country, default_tax_percent, description, display_billing_info_in_projects, domain, email, grace_period_days, homepage, house_nr, household, image, invoice_emails, is_private_person, latitude, longitude, max_service_accounts, name, native_name, notification_emails, parish, phone_number, postal, project_metadata_checklist, project_slug_template, registration_code, slug, sponsor_number, state, street, user_affiliations, user_assurance_levels, user_email_patterns, user_identity_sources, user_nationalities, user_organization_types, vat_code.'
+description: 'When the resource already exists, the following fields can be updated: abbreviation, access_subnets, accounting_start_date, address, agreement_number, allow_project_invitations_before_start, apartment_nr, archived, backend_id, bank_account, bank_name, blocked, city, contact_details, country, default_tax_percent, description, display_billing_info_in_projects, domain, email, grace_period_days, homepage, house_nr, household, image, invoice_emails, is_private_person, latitude, longitude, max_service_accounts, name, native_name, notification_emails, parish, phone_number, postal, project_metadata_checklist, project_slug_template, registration_code, slug, sponsor_number, state, street, user_affiliations, user_assurance_levels, user_email_patterns, user_identity_sources, user_nationalities, user_organization_types, vat_code.'
 author: Waldur Team
 options:
   access_token:
@@ -104,6 +104,10 @@ options:
     type: int
     required: false
     description: Number of extra days after project end date before resources are terminated
+  allow_project_invitations_before_start:
+    type: bool
+    required: false
+    description: When enabled, project invitations are sent and can be accepted before the project's start date. Turning this on sends invitations that are already waiting. Turning it off does not withdraw invitations already sent. Resource orders still wait for the start date. An invitation sent early stays valid until the invitation lifetime has passed after the start date.
   user_email_patterns:
     type: list
     required: false
@@ -522,6 +526,7 @@ EXAMPLES = """
       max_service_accounts: 123
       project_metadata_checklist: a1b2c3d4-e5f6-7890-abcd-ef1234567890
       grace_period_days: 123
+      allow_project_invitations_before_start: true
       user_email_patterns:
       - alice@example.com
       user_affiliations:
@@ -584,6 +589,7 @@ EXAMPLES = """
       max_service_accounts: 123
       project_metadata_checklist: a1b2c3d4-e5f6-7890-abcd-ef1234567890
       grace_period_days: 123
+      allow_project_invitations_before_start: true
       user_email_patterns:
       - alice@example.com
       user_affiliations:
@@ -795,6 +801,11 @@ resource:
       type: int
       returned: always
       sample: 123
+    allow_project_invitations_before_start:
+      description: When enabled, project invitations are sent and can be accepted before the project's start date. Turning this on sends invitations that are already waiting. Turning it off does not withdraw invitations already sent. Resource orders still wait for the start date. An invitation sent early stays valid until the invitation lifetime has passed after the start date.
+      type: bool
+      returned: always
+      sample: true
     user_email_patterns:
       description: A list of user email patterns items.
       type: list
@@ -1237,6 +1248,7 @@ ARGUMENT_SPEC = {
     "max_service_accounts": {"type": "int"},
     "project_metadata_checklist": {"type": "str"},
     "grace_period_days": {"type": "int"},
+    "allow_project_invitations_before_start": {"type": "bool"},
     "user_email_patterns": {"type": "list"},
     "user_affiliations": {"type": "list"},
     "user_identity_sources": {"type": "list"},
@@ -1546,6 +1558,7 @@ RUNNER_CONTEXT = {
         "accounting_start_date",
         "address",
         "agreement_number",
+        "allow_project_invitations_before_start",
         "apartment_nr",
         "archived",
         "backend_id",
@@ -1598,6 +1611,7 @@ RUNNER_CONTEXT = {
         "accounting_start_date",
         "address",
         "agreement_number",
+        "allow_project_invitations_before_start",
         "apartment_nr",
         "archived",
         "backend_id",
