@@ -1772,7 +1772,7 @@ resource:
           returned: always
           sample: 30
         resource_expiration_reminders:
-          description: Days before a resource's end date on which its users are reminded, by email and on the dashboard. When empty or unset, the email goes out 7 days and 1 day before the end, and the dashboard follows USER_ACTIONS_DEFAULT_EXPIRATION_REMINDERS. Only staff can change it.
+          description: Days before a resource's end date on which its users are reminded, by email and on the dashboard. When empty or unset, the email follows RESOURCE_ENDING_EMAIL_REMINDERS, and goes out 7 days and 1 day before the end when that is empty too; the dashboard follows USER_ACTIONS_DEFAULT_EXPIRATION_REMINDERS. Only staff can change it.
           type: list
           returned: always
           sample: []
