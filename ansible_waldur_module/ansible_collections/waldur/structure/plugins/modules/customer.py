@@ -17,7 +17,7 @@ DOCUMENTATION = """
 ---
 module: customer
 short_description: Manage customer resources.
-description: 'When the resource already exists, the following fields can be updated: abbreviation, access_subnets, accounting_start_date, address, agreement_number, allow_project_invitations_before_start, apartment_nr, archived, backend_id, bank_account, bank_name, blocked, city, contact_details, country, default_tax_percent, description, display_billing_info_in_projects, domain, email, grace_period_days, homepage, house_nr, household, image, invoice_emails, is_private_person, latitude, longitude, max_service_accounts, name, native_name, notification_emails, parish, phone_number, postal, project_metadata_checklist, project_slug_template, registration_code, slug, sponsor_number, state, street, user_affiliations, user_assurance_levels, user_email_patterns, user_identity_sources, user_nationalities, user_organization_types, vat_code.'
+description: 'When the resource already exists, the following fields can be updated: abbreviation, access_subnets, accounting_start_date, address, agreement_number, allow_project_invitations_before_start, apartment_nr, archived, backend_id, bank_account, bank_name, blocked, city, contact_details, country, default_tax_percent, description, display_billing_info_in_projects, domain, email, grace_period_days, homepage, house_nr, household, image, invoice_emails, is_private_person, latitude, longitude, max_service_accounts, name, native_name, notification_emails, parish, phone_number, postal, project_billing_visibility, project_metadata_checklist, project_slug_template, registration_code, slug, sponsor_number, state, street, user_affiliations, user_assurance_levels, user_email_patterns, user_identity_sources, user_nationalities, user_organization_types, vat_code.'
 author: Waldur Team
 options:
   access_token:
@@ -75,7 +75,15 @@ options:
   display_billing_info_in_projects:
     type: bool
     required: false
-    description: Display billing info in projects
+    description: 'Deprecated: use project_billing_visibility. True when some of a project''s own users see its costs. Writing false hides them from everyone in the project; writing true shows them to everyone unless they are already shown to managers.'
+  project_billing_visibility:
+    type: str
+    required: false
+    description: Who among a project's own users sees its costs and credit. Organization roles are not affected.
+    choices:
+    - none
+    - managers
+    - all
   default_tax_percent:
     type: str
     required: false
@@ -519,6 +527,7 @@ EXAMPLES = """
       blocked: true
       archived: true
       display_billing_info_in_projects: true
+      project_billing_visibility: none
       default_tax_percent: '12.34'
       is_private_person: true
       accounting_start_date: '2023-10-01T12:00:00Z'
@@ -582,6 +591,7 @@ EXAMPLES = """
       blocked: true
       archived: true
       display_billing_info_in_projects: true
+      project_billing_visibility: none
       default_tax_percent: '12.34'
       is_private_person: true
       accounting_start_date: '2023-10-01T12:00:00Z'
@@ -732,10 +742,15 @@ resource:
       returned: always
       sample: true
     display_billing_info_in_projects:
-      description: Display billing info in projects
+      description: 'Deprecated: use project_billing_visibility. True when some of a project''s own users see its costs. Writing false hides them from everyone in the project; writing true shows them to everyone unless they are already shown to managers.'
       type: bool
       returned: always
       sample: true
+    project_billing_visibility:
+      description: Who among a project's own users sees its costs and credit. Organization roles are not affected.
+      type: str
+      returned: always
+      sample: none
     default_tax_percent:
       description: Default tax percent
       type: str
@@ -1241,6 +1256,10 @@ ARGUMENT_SPEC = {
     "blocked": {"type": "bool"},
     "archived": {"type": "bool"},
     "display_billing_info_in_projects": {"type": "bool"},
+    "project_billing_visibility": {
+        "type": "str",
+        "choices": ["none", "managers", "all"],
+    },
     "default_tax_percent": {"type": "str"},
     "is_private_person": {"type": "bool"},
     "accounting_start_date": {"type": "str"},
@@ -1589,6 +1608,7 @@ RUNNER_CONTEXT = {
         "parish",
         "phone_number",
         "postal",
+        "project_billing_visibility",
         "project_metadata_checklist",
         "project_slug_template",
         "registration_code",
@@ -1642,6 +1662,7 @@ RUNNER_CONTEXT = {
         "parish",
         "phone_number",
         "postal",
+        "project_billing_visibility",
         "project_metadata_checklist",
         "project_slug_template",
         "registration_code",

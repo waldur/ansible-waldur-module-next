@@ -259,10 +259,15 @@ resource:
       returned: always
       sample: A sample description created by Ansible.
     customer_display_billing_info_in_projects:
-      description: Customer display billing info in projects
+      description: 'Deprecated: use customer_project_billing_visibility. True when some of the project''s own users see its costs.'
       type: bool
       returned: always
       sample: true
+    customer_project_billing_visibility:
+      description: Who among a project's own users sees its costs and credit. Organization roles are not affected.
+      type: str
+      returned: always
+      sample: none
     created:
       description: Created
       type: str
