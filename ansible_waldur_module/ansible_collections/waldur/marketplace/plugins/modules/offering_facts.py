@@ -1209,6 +1209,86 @@ resources:
           type: int
           returned: always
           sample: 123
+        highlight_backend_id_display:
+          description: Defines if backend_id should be shown more prominently by the UI
+          type: bool
+          returned: always
+          sample: false
+        backend_id_display_label:
+          description: Label used by UI for showing value of the backend_id
+          type: str
+          returned: always
+          sample: Backend ID
+        require_effective_id_for_highlighted_display:
+          description: If set to True, highlighted backend ID display is only shown when the resource has an effective_id.
+          type: bool
+          returned: always
+          sample: false
+        expose_inference_playground:
+          description: Show an in-browser inference playground action for resources of this offering (for offerings whose resources expose an OpenAI-compatible endpoint).
+          type: bool
+          returned: always
+          sample: false
+        disabled_resource_actions:
+          description: List of disabled marketplace resource actions for this offering.
+          type: list
+          returned: always
+          sample: []
+        show_ssh_key_loss_warning:
+          description: Show a warning about unrecoverable loss of the SSH private key on the OpenStack instance order form.
+          type: bool
+          returned: always
+          sample: false
+        hide_api_keys_tab:
+          description: Hide the API keys tab on resources of this offering.
+          type: bool
+          returned: always
+          sample: '********'
+        display_prepaid_limits_as_total:
+          description: If set to True, the UI shows each prepaid component as the total for the whole subscription (the monthly amount times the months ordered) instead of a monthly amount, and the resource's limit_usage sums its usage over the whole subscription. Ordering and billing do not change.
+          type: bool
+          returned: always
+          sample: true
+        show_order_period_totals:
+          description: 'If set to True, the UI can show each limit-based component of a resource for the whole order period: the usage summed since the resource was created against the current limit times the months of the order. Ordering, billing and enforcement do not change.'
+          type: bool
+          returned: always
+          sample: true
+        heappe_cluster_id:
+          description: HEAppE cluster id
+          type: str
+          returned: always
+          sample: string-value
+        heappe_local_base_path:
+          description: HEAppE local base path
+          type: str
+          returned: always
+          sample: string-value
+        heappe_url:
+          description: HEAppE url
+          type: str
+          returned: always
+          sample: string-value
+        heappe_username:
+          description: HEAppE username
+          type: str
+          returned: always
+          sample: string-value
+        heappe_identifier:
+          description: Identifier of the HEAppE instance this offering targets, e.g. 'it4i-heappe-prod'. Lets providers with multiple HEAppE deployments disambiguate which one a given offering uses.
+          type: str
+          returned: always
+          sample: string-value
+        scratch_project_directory:
+          description: HEAppE scratch project directory
+          type: str
+          returned: always
+          sample: string-value
+        project_permanent_directory:
+          description: HEAppE project permanent directory
+          type: str
+          returned: always
+          sample: string-value
         pre_flight_check_enabled:
           description: Check the tenant's quotas before an instance is ordered
           type: bool
@@ -1279,96 +1359,6 @@ resources:
           type: bool
           returned: always
           sample: true
-        heappe_cluster_id:
-          description: HEAppE cluster id
-          type: str
-          returned: always
-          sample: string-value
-        heappe_local_base_path:
-          description: HEAppE local base path
-          type: str
-          returned: always
-          sample: string-value
-        heappe_url:
-          description: HEAppE url
-          type: str
-          returned: always
-          sample: string-value
-        heappe_username:
-          description: HEAppE username
-          type: str
-          returned: always
-          sample: string-value
-        heappe_identifier:
-          description: Identifier of the HEAppE instance this offering targets, e.g. 'it4i-heappe-prod'. Lets providers with multiple HEAppE deployments disambiguate which one a given offering uses.
-          type: str
-          returned: always
-          sample: string-value
-        scratch_project_directory:
-          description: HEAppE scratch project directory
-          type: str
-          returned: always
-          sample: string-value
-        project_permanent_directory:
-          description: HEAppE project permanent directory
-          type: str
-          returned: always
-          sample: string-value
-        enable_posix_account:
-          description: Manage a POSIX/LDAP account (UID, GID, home directory, login shell and GLAuth exposure) for this offering's users. Disable for offerings that only need a username.
-          type: bool
-          returned: always
-          sample: true
-        resource_role_map:
-          description: 'Mapping of Waldur role names (on Resource scope) to emitted role tokens used in group name rendering. Roles outside the map are skipped. Example: {"PI": "admin", "Member": "member"}.'
-          type: dict
-          returned: always
-          sample: {}
-        resource_project_role_map:
-          description: Mapping of Waldur role names (on ResourceProject scope) to emitted role tokens. Same semantics as resource_role_map.
-          type: dict
-          returned: always
-          sample: {}
-        resource_role_group_template:
-          description: 'string.Template for resource-scope role group names. Variables: ${role_name}, ${resource_slug}, ${customer_slug}, ${project_slug}.'
-          type: str
-          returned: always
-          sample: ${resource_slug}_${role_name}
-        resource_project_role_group_template:
-          description: string.Template for resource-project-scope role group names. Adds ${rp_uuid}, ${rp_uuid_short}, ${project_name} to the variables available for resource-scope templates.
-          type: str
-          returned: always
-          sample: ${resource_slug}_${rp_uuid_short}_${role_name}
-        uid_source:
-          description: 'Where each offering user''s UID comes from: allocated from the POSIX ID pool (default), or taken from the user''s uid_number attribute (e.g. an OIDC claim). Pair ''user_attribute'' with a GID-only pool to avoid UID collisions.'
-          type: str
-          returned: always
-          sample: pool
-        gid_source:
-          description: 'Where each offering user''s primary GID comes from: the POSIX ID pool (default), or the user''s primary_gid attribute.'
-          type: str
-          returned: always
-          sample: pool
-        emit_display_name:
-          description: Emit the user's full name as a GLAuth displayName custom attribute (rendered to LDAP displayName).
-          type: bool
-          returned: always
-          sample: false
-        emit_waldur_username:
-          description: Emit the Waldur username as a GLAuth waldurUsername custom attribute, alongside the generated POSIX login name.
-          type: bool
-          returned: always
-          sample: false
-        enable_issues_for_membership_changes:
-          description: Enable issues for membership changes
-          type: bool
-          returned: always
-          sample: true
-        ticket_description_format:
-          description: How a create-order ticket describes the request. 'text' (default) writes a line per option; 'yaml' writes the order, organization, project, resource and every option as one YAML document, with a Kubernetes cluster's sites named and the project's tenants there listed.
-          type: str
-          returned: always
-          sample: text
         deployment_mode:
           description: Rancher deployment mode
           type: str
@@ -1459,6 +1449,11 @@ resources:
           type: int
           returned: always
           sample: 20480
+        auto_approve_marketplace_script:
+          description: If set to False, all orders require manual provider approval, including for service provider owners and staff
+          type: bool
+          returned: always
+          sample: true
         account_name_generation_policy:
           description: Slurm account name generation policy
           type: str
@@ -1509,6 +1504,16 @@ resources:
           type: bool
           returned: always
           sample: '********'
+        enable_issues_for_membership_changes:
+          description: Enable issues for membership changes
+          type: bool
+          returned: always
+          sample: true
+        ticket_description_format:
+          description: How a create-order ticket describes the request. 'text' (default) writes a line per option; 'yaml' writes the order, organization, project, resource and every option as one YAML document, with a Kubernetes cluster's sites named and the project's tenants there listed.
+          type: str
+          returned: always
+          sample: text
         firecrest_api_url:
           description: FirecREST v2 API URL users of this SLURM offering work through (jobs, files, cluster status). Must also be listed in the FIRECREST_ALLOWED_API_URLS setting. Leave empty to run no jobs through Waldur; with a slurm-monitor URL the workspace is then read-only.
           type: str
@@ -1529,56 +1534,51 @@ resources:
           type: str
           returned: always
           sample: string-value
-        auto_approve_marketplace_script:
-          description: If set to False, all orders require manual provider approval, including for service provider owners and staff
+        enable_posix_account:
+          description: Manage a POSIX/LDAP account (UID, GID, home directory, login shell and GLAuth exposure) for this offering's users. Disable for offerings that only need a username.
           type: bool
           returned: always
           sample: true
-        highlight_backend_id_display:
-          description: Defines if backend_id should be shown more prominently by the UI
-          type: bool
+        resource_role_map:
+          description: 'Mapping of Waldur role names (on Resource scope) to emitted role tokens used in group name rendering. Roles outside the map are skipped. Example: {"PI": "admin", "Member": "member"}.'
+          type: dict
           returned: always
-          sample: false
-        backend_id_display_label:
-          description: Label used by UI for showing value of the backend_id
+          sample: {}
+        resource_project_role_map:
+          description: Mapping of Waldur role names (on ResourceProject scope) to emitted role tokens. Same semantics as resource_role_map.
+          type: dict
+          returned: always
+          sample: {}
+        resource_role_group_template:
+          description: 'string.Template for resource-scope role group names. Variables: ${role_name}, ${resource_slug}, ${customer_slug}, ${project_slug}.'
           type: str
           returned: always
-          sample: Backend ID
-        require_effective_id_for_highlighted_display:
-          description: If set to True, highlighted backend ID display is only shown when the resource has an effective_id.
+          sample: ${resource_slug}_${role_name}
+        resource_project_role_group_template:
+          description: string.Template for resource-project-scope role group names. Adds ${rp_uuid}, ${rp_uuid_short}, ${project_name} to the variables available for resource-scope templates.
+          type: str
+          returned: always
+          sample: ${resource_slug}_${rp_uuid_short}_${role_name}
+        uid_source:
+          description: 'Where each offering user''s UID comes from: allocated from the POSIX ID pool (default), or taken from the user''s uid_number attribute (e.g. an OIDC claim). Pair ''user_attribute'' with a GID-only pool to avoid UID collisions.'
+          type: str
+          returned: always
+          sample: pool
+        gid_source:
+          description: 'Where each offering user''s primary GID comes from: the POSIX ID pool (default), or the user''s primary_gid attribute.'
+          type: str
+          returned: always
+          sample: pool
+        emit_display_name:
+          description: Emit the user's full name as a GLAuth displayName custom attribute (rendered to LDAP displayName).
           type: bool
           returned: always
           sample: false
-        expose_inference_playground:
-          description: Show an in-browser inference playground action for resources of this offering (for offerings whose resources expose an OpenAI-compatible endpoint).
+        emit_waldur_username:
+          description: Emit the Waldur username as a GLAuth waldurUsername custom attribute, alongside the generated POSIX login name.
           type: bool
           returned: always
           sample: false
-        disabled_resource_actions:
-          description: List of disabled marketplace resource actions for this offering.
-          type: list
-          returned: always
-          sample: []
-        show_ssh_key_loss_warning:
-          description: Show a warning about unrecoverable loss of the SSH private key on the OpenStack instance order form.
-          type: bool
-          returned: always
-          sample: false
-        hide_api_keys_tab:
-          description: Hide the API keys tab on resources of this offering.
-          type: bool
-          returned: always
-          sample: '********'
-        display_prepaid_limits_as_total:
-          description: If set to True, the UI shows each prepaid component as the total for the whole subscription (the monthly amount times the months ordered) instead of a monthly amount, and the resource's limit_usage sums its usage over the whole subscription. Ordering and billing do not change.
-          type: bool
-          returned: always
-          sample: true
-        show_order_period_totals:
-          description: 'If set to True, the UI can show each limit-based component of a resource for the whole order period: the usage summed since the resource was created against the current limit times the months of the order. Ordering, billing and enforcement do not change.'
-          type: bool
-          returned: always
-          sample: true
     account_settings:
       description: Account settings
       type: dict
