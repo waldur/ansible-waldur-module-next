@@ -1,6 +1,6 @@
 namespace: waldur
 name: structure
-version: 8.1.5-rc.13.dev.20261215133806
+version: 8.1.5-rc.13.dev.20261215191113
 readme: README.md
 authors:
 - Waldur Team <info@waldur.com>

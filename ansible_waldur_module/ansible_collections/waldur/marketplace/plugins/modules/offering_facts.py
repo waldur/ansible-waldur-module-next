@@ -190,7 +190,11 @@ options:
     type: bool
     required: false
   user_has_offering_user:
-    description: User Has Offering User
+    description: User Has Offering User. Deprecated, use user_uses_offering.
+    type: bool
+    required: false
+  user_uses_offering:
+    description: User uses offering
     type: bool
     required: false
   uuid_list:
@@ -2342,7 +2346,12 @@ resources:
       returned: always
       sample: true
     user_has_offering_user:
-      description: User has offering user
+      description: Deprecated, use user_uses_offering.
+      type: bool
+      returned: always
+      sample: true
+    user_uses_offering:
+      description: 'Whether the current user has an account of the offering, or a project role on a project with a live resource of it: the offerings whose Terms of Service concern the user.'
       type: bool
       returned: always
       sample: true
@@ -2534,6 +2543,7 @@ ARGUMENT_SPEC = {
     "type": {"type": "list"},
     "user_has_consent": {"type": "bool"},
     "user_has_offering_user": {"type": "bool"},
+    "user_uses_offering": {"type": "bool"},
     "uuid_list": {"type": "str"},
 }
 
@@ -2592,6 +2602,7 @@ RUNNER_CONTEXT = {
         "type",
         "user_has_consent",
         "user_has_offering_user",
+        "user_uses_offering",
         "uuid_list",
     ],
 }
