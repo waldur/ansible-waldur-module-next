@@ -589,9 +589,6 @@ EXAMPLES = """
         resource_expiration_threshold: 30
         resource_expiration_reminders:
         - 123
-        service_provider_can_create_offering_user: true
-        uses_robot_accounts: true
-        offering_user_auto_deletion: false
         max_resource_termination_offset_in_days: 123
         default_resource_termination_offset_in_days: 123
         is_resource_termination_date_required: true
@@ -619,7 +616,6 @@ EXAMPLES = """
         create_orders_on_resource_option_change: true
         enable_resource_end_date_change_requests: true
         enable_resource_limit_change_requests: true
-        enable_resource_projects: true
         enable_membership_sync_status: true
         enable_scim_entitlements: true
         scim_login_nodes:
@@ -627,12 +623,8 @@ EXAMPLES = """
         scim_login_port: 8080
         enable_resource_access_subnets: true
         conceal_subnet_restricted_resources: true
-        resource_projects_limit_policy: null
         limit_decrease_policy: null
         renewal_limit_decrease_policy: null
-        auto_ok_resource_projects: true
-        resource_projects_limits_required: true
-        create_orders_on_resource_project_change: true
         can_restore_resource: true
         enable_provider_consumer_messaging: true
         notify_about_provider_consumer_messages: true
@@ -697,17 +689,25 @@ EXAMPLES = """
         slurm_periodic_policy_enabled: false
         slurm_maintenance_sync_enabled: false
         enforce_qos: false
-        enable_s3_browser: true
-        s3_browser_flavor: generic
-        enable_api_key_provisioning: '********'
-        api_key_limits: '********'
-        api_key_daily_usage: '********'
         enable_issues_for_membership_changes: true
         ticket_description_format: text
         firecrest_api_url: https://api.example.com/api/firecrest-api-url/a1b2c3d4-e5f6-7890-abcd-ef1234567890/
         firecrest_system_name: string-value
         slurm_monitor_api_url: https://api.example.com/api/slurm-monitor-api-url/a1b2c3d4-e5f6-7890-abcd-ef1234567890/
         slurm_monitor_cluster_name: string-value
+        service_provider_can_create_offering_user: true
+        uses_robot_accounts: true
+        offering_user_auto_deletion: false
+        enable_api_key_provisioning: '********'
+        api_key_limits: '********'
+        api_key_daily_usage: '********'
+        enable_resource_projects: true
+        resource_projects_limit_policy: null
+        auto_ok_resource_projects: true
+        resource_projects_limits_required: true
+        create_orders_on_resource_project_change: true
+        enable_s3_browser: true
+        s3_browser_flavor: generic
         enable_posix_account: true
         resource_role_map: {}
         resource_project_role_map: {}
@@ -833,9 +833,6 @@ EXAMPLES = """
         resource_expiration_threshold: 30
         resource_expiration_reminders:
         - 123
-        service_provider_can_create_offering_user: true
-        uses_robot_accounts: true
-        offering_user_auto_deletion: false
         max_resource_termination_offset_in_days: 123
         default_resource_termination_offset_in_days: 123
         is_resource_termination_date_required: true
@@ -863,7 +860,6 @@ EXAMPLES = """
         create_orders_on_resource_option_change: true
         enable_resource_end_date_change_requests: true
         enable_resource_limit_change_requests: true
-        enable_resource_projects: true
         enable_membership_sync_status: true
         enable_scim_entitlements: true
         scim_login_nodes:
@@ -871,12 +867,8 @@ EXAMPLES = """
         scim_login_port: 8080
         enable_resource_access_subnets: true
         conceal_subnet_restricted_resources: true
-        resource_projects_limit_policy: null
         limit_decrease_policy: null
         renewal_limit_decrease_policy: null
-        auto_ok_resource_projects: true
-        resource_projects_limits_required: true
-        create_orders_on_resource_project_change: true
         can_restore_resource: true
         enable_provider_consumer_messaging: true
         notify_about_provider_consumer_messages: true
@@ -941,17 +933,25 @@ EXAMPLES = """
         slurm_periodic_policy_enabled: false
         slurm_maintenance_sync_enabled: false
         enforce_qos: false
-        enable_s3_browser: true
-        s3_browser_flavor: generic
-        enable_api_key_provisioning: '********'
-        api_key_limits: '********'
-        api_key_daily_usage: '********'
         enable_issues_for_membership_changes: true
         ticket_description_format: text
         firecrest_api_url: https://api.example.com/api/firecrest-api-url/a1b2c3d4-e5f6-7890-abcd-ef1234567890/
         firecrest_system_name: string-value
         slurm_monitor_api_url: https://api.example.com/api/slurm-monitor-api-url/a1b2c3d4-e5f6-7890-abcd-ef1234567890/
         slurm_monitor_cluster_name: string-value
+        service_provider_can_create_offering_user: true
+        uses_robot_accounts: true
+        offering_user_auto_deletion: false
+        enable_api_key_provisioning: '********'
+        api_key_limits: '********'
+        api_key_daily_usage: '********'
+        enable_resource_projects: true
+        resource_projects_limit_policy: null
+        auto_ok_resource_projects: true
+        resource_projects_limits_required: true
+        create_orders_on_resource_project_change: true
+        enable_s3_browser: true
+        s3_browser_flavor: generic
         enable_posix_account: true
         resource_role_map: {}
         resource_project_role_map: {}
@@ -1776,21 +1776,6 @@ resource:
           type: list
           returned: always
           sample: []
-        service_provider_can_create_offering_user:
-          description: Service provider can create offering user
-          type: bool
-          returned: always
-          sample: true
-        uses_robot_accounts:
-          description: This offering's identity model is per-resource robot accounts rather than automatic offering users. Unset means false. Cannot be combined with service_provider_can_create_offering_user. Does not block creating robot accounts on offerings that use offering users.
-          type: bool
-          returned: always
-          sample: true
-        offering_user_auto_deletion:
-          description: If set to True, offering users will be automatically marked for deletion by the cleanup task when users lose project access. If False (default), deletion must be triggered manually by the service provider.
-          type: bool
-          returned: always
-          sample: false
         max_resource_termination_offset_in_days:
           description: Maximum resource termination offset in days
           type: int
@@ -1916,11 +1901,6 @@ resource:
           type: bool
           returned: always
           sample: true
-        enable_resource_projects:
-          description: Enable sub-project management within resources.
-          type: bool
-          returned: always
-          sample: true
         enable_membership_sync_status:
           description: 'Enable per-member sync status reporting by the site agent: team views show whether each role grant has propagated to the provider backend, and providers can trigger a resync.'
           type: bool
@@ -1951,11 +1931,6 @@ resource:
           type: bool
           returned: always
           sample: true
-        resource_projects_limit_policy:
-          description: 'How parent resource limits are enforced on child resource projects: ''none'' (accepted as-is, default), ''per_project'' (each resource project limit must be within the parent resource limit), or ''aggregate'' (the sum of all resource project limits must be within the parent limit).'
-          type: str
-          returned: always
-          sample: null
         limit_decrease_policy:
           description: 'What lowering a prepaid limit outside a renewal does with the value already paid for the rest of the term: ''credit'' (the difference is credited for the calendar months left, a partial month as the fraction of its own days, default) or ''stretch_paid_term'' (nothing is credited and the end date moves out: the days left x the old limit / the new limit, from the day the new limits apply, at most by the components'' maximum renewal duration). Staff only.'
           type: str
@@ -1966,21 +1941,6 @@ resource:
           type: str
           returned: always
           sample: null
-        auto_ok_resource_projects:
-          description: If set to True, newly-created resource projects are immediately transitioned from CREATING to OK on save, bypassing the provider/site-agent reconciliation callback. Use for offerings that have no external backend to reconcile against.
-          type: bool
-          returned: always
-          sample: true
-        resource_projects_limits_required:
-          description: If set to True, every limit-billing component declared by the offering must have a value when creating or updating a resource project. Use this for backends that reject projects without resource quotas (e.g. the rancher-keycloak-operator's project-level resourceQuota.limit cap).
-          type: bool
-          returned: always
-          sample: true
-        create_orders_on_resource_project_change:
-          description: If set to True, create orders when resource projects are created, updated or deleted.
-          type: bool
-          returned: always
-          sample: true
         can_restore_resource:
           description: If set to True, resource can be restored.
           type: bool
@@ -2286,31 +2246,6 @@ resource:
           type: bool
           returned: always
           sample: false
-        enable_s3_browser:
-          description: Lets consumers browse, download from and manage the buckets of an S3 resource in HomePort, through one of its API keys. Mastermind signs the S3 calls itself, so it must reach the resource's s3_endpoint, and staff must list that host in S3_BROWSER_ALLOWED_ENDPOINTS.
-          type: bool
-          returned: always
-          sample: true
-        s3_browser_flavor:
-          description: 'The kind of S3 gateway behind the resources, which decides what the bucket browser reads and shows: bucket sizes only on Ceph, and on Garage none of the versioning, ACL, policy, lock, encryption or tag details it does not implement. ''generic'' (the default) asks for every detail and hides those the gateway refuses.'
-          type: str
-          returned: always
-          sample: generic
-        enable_api_key_provisioning:
-          description: 'Declares that the site agent can govern resource API keys one by one: request, assign, limit, pause, resume and delete them. Without it a resource''s keys can only be revealed and rotated. Nothing checks the claim: turn it on only if the agent''s backend supports per-key commands (such as the Envoy AI Gateway); on one that does not (such as Ceph S3) every such command errs.'
-          type: bool
-          returned: always
-          sample: '********'
-        api_key_limits:
-          description: Lets consumers set spending limits on API keys one by one. On unless set to false; needs enable_api_key_provisioning. Turned off, no new key limit is accepted, and limits keys already hold stay until cleared.
-          type: bool
-          returned: always
-          sample: '********'
-        api_key_daily_usage:
-          description: 'Declares that the site agent reports each API key''s usage per day. Only then are keys offered the day and week periods, and the quarter and year, that a component offers to resources; month, and total where the component offers it, are offered without it, as they need no usage per day. Off unless set; needs enable_api_key_provisioning. Nothing checks the claim: turn it on only if the agent reports per-key daily usage, or those limits are never reached.'
-          type: bool
-          returned: always
-          sample: '********'
         enable_issues_for_membership_changes:
           description: Enable issues for membership changes
           type: bool
@@ -2341,6 +2276,71 @@ resource:
           type: str
           returned: always
           sample: string-value
+        service_provider_can_create_offering_user:
+          description: Service provider can create offering user
+          type: bool
+          returned: always
+          sample: true
+        uses_robot_accounts:
+          description: This offering's identity model is per-resource robot accounts rather than automatic offering users. Unset means false. Cannot be combined with service_provider_can_create_offering_user. Does not block creating robot accounts on offerings that use offering users.
+          type: bool
+          returned: always
+          sample: true
+        offering_user_auto_deletion:
+          description: If set to True, offering users will be automatically marked for deletion by the cleanup task when users lose project access. If False (default), deletion must be triggered manually by the service provider.
+          type: bool
+          returned: always
+          sample: false
+        enable_api_key_provisioning:
+          description: 'Declares that the site agent can govern resource API keys one by one: request, assign, limit, pause, resume and delete them. Without it a resource''s keys can only be revealed and rotated. Nothing checks the claim: turn it on only if the agent''s backend supports per-key commands (such as the Envoy AI Gateway); on one that does not (such as Ceph S3) every such command errs.'
+          type: bool
+          returned: always
+          sample: '********'
+        api_key_limits:
+          description: Lets consumers set spending limits on API keys one by one. On unless set to false; needs enable_api_key_provisioning. Turned off, no new key limit is accepted, and limits keys already hold stay until cleared.
+          type: bool
+          returned: always
+          sample: '********'
+        api_key_daily_usage:
+          description: 'Declares that the site agent reports each API key''s usage per day. Only then are keys offered the day and week periods, and the quarter and year, that a component offers to resources; month, and total where the component offers it, are offered without it, as they need no usage per day. Off unless set; needs enable_api_key_provisioning. Nothing checks the claim: turn it on only if the agent reports per-key daily usage, or those limits are never reached.'
+          type: bool
+          returned: always
+          sample: '********'
+        enable_resource_projects:
+          description: Enable sub-project management within resources.
+          type: bool
+          returned: always
+          sample: true
+        resource_projects_limit_policy:
+          description: 'How parent resource limits are enforced on child resource projects: ''none'' (accepted as-is, default), ''per_project'' (each resource project limit must be within the parent resource limit), or ''aggregate'' (the sum of all resource project limits must be within the parent limit).'
+          type: str
+          returned: always
+          sample: null
+        auto_ok_resource_projects:
+          description: If set to True, newly-created resource projects are immediately transitioned from CREATING to OK on save, bypassing the provider/site-agent reconciliation callback. Use for offerings that have no external backend to reconcile against.
+          type: bool
+          returned: always
+          sample: true
+        resource_projects_limits_required:
+          description: If set to True, every limit-billing component declared by the offering must have a value when creating or updating a resource project. Use this for backends that reject projects without resource quotas (e.g. the rancher-keycloak-operator's project-level resourceQuota.limit cap).
+          type: bool
+          returned: always
+          sample: true
+        create_orders_on_resource_project_change:
+          description: If set to True, create orders when resource projects are created, updated or deleted.
+          type: bool
+          returned: always
+          sample: true
+        enable_s3_browser:
+          description: Lets consumers browse, download from and manage the buckets of an S3 resource in HomePort, through one of its API keys. Mastermind signs the S3 calls itself, so it must reach the resource's s3_endpoint, and staff must list that host in S3_BROWSER_ALLOWED_ENDPOINTS.
+          type: bool
+          returned: always
+          sample: true
+        s3_browser_flavor:
+          description: 'The kind of S3 gateway behind the resources, which decides what the bucket browser reads and shows: bucket sizes only on Ceph, and on Garage none of the versioning, ACL, policy, lock, encryption or tag details it does not implement. ''generic'' (the default) asks for every detail and hides those the gateway refuses.'
+          type: str
+          returned: always
+          sample: generic
         enable_posix_account:
           description: Manage a POSIX/LDAP account (UID, GID, home directory, login shell and GLAuth exposure) for this offering's users. Disable for offerings that only need a username.
           type: bool
@@ -2604,77 +2604,6 @@ resource:
           type: list
           returned: always
           sample: []
-        shared_user_password:
-          description: GLAuth shared user password
-          type: str
-          returned: always
-          sample: '********'
-        template_confirmation_comment:
-          description: Template confirmation comment
-          type: str
-          returned: always
-          sample: string-value
-        language:
-          description: 'Script language: Python or Bash'
-          type: str
-          returned: always
-          sample: string-value
-        environ:
-          description: Script environment variables
-          type: list
-          returned: always
-          sample: []
-          contains:
-            name:
-              description: Name
-              type: str
-              returned: always
-              sample: My-Awesome-Resource
-            value:
-              description: Value
-              type: str
-              returned: always
-              sample: string-value
-        create:
-          description: Script for resource creation
-          type: str
-          returned: always
-          sample: string-value
-        terminate:
-          description: Script for resource termination
-          type: str
-          returned: always
-          sample: string-value
-        update:
-          description: Script for resource update
-          type: str
-          returned: always
-          sample: string-value
-        pull:
-          description: Script for regular resource pull
-          type: str
-          returned: always
-          sample: string-value
-        resource_options_handler:
-          description: Script run when a resource's options change
-          type: str
-          returned: always
-          sample: string-value
-        api_url:
-          description: API URL
-          type: str
-          returned: always
-          sample: string-value
-        token:
-          description: Waldur access token
-          type: str
-          returned: always
-          sample: '********'
-        customer_uuid:
-          description: Organization UUID
-          type: str
-          returned: always
-          sample: a1b2c3d4-e5f6-7890-abcd-ef1234567890
         backend_url:
           description: Backend URL URL
           type: str
@@ -2690,6 +2619,11 @@ resource:
           type: str
           returned: always
           sample: '********'
+        customer_uuid:
+          description: UUID of organization where project can be created
+          type: str
+          returned: always
+          sample: a1b2c3d4-e5f6-7890-abcd-ef1234567890
         cloud_init_template:
           description: Cloud-init template for Rancher cluster node initialization
           type: str
@@ -2795,6 +2729,72 @@ resource:
           type: str
           returned: always
           sample: sd
+        api_url:
+          description: API URL
+          type: str
+          returned: always
+          sample: string-value
+        token:
+          description: Waldur access token
+          type: str
+          returned: always
+          sample: '********'
+        language:
+          description: 'Script language: Python or Bash'
+          type: str
+          returned: always
+          sample: string-value
+        environ:
+          description: Script environment variables
+          type: list
+          returned: always
+          sample: []
+          contains:
+            name:
+              description: Name
+              type: str
+              returned: always
+              sample: My-Awesome-Resource
+            value:
+              description: Value
+              type: str
+              returned: always
+              sample: string-value
+        create:
+          description: Script for resource creation
+          type: str
+          returned: always
+          sample: string-value
+        terminate:
+          description: Script for resource termination
+          type: str
+          returned: always
+          sample: string-value
+        update:
+          description: Script for resource update
+          type: str
+          returned: always
+          sample: string-value
+        pull:
+          description: Script for regular resource pull
+          type: str
+          returned: always
+          sample: string-value
+        resource_options_handler:
+          description: Script run when a resource's options change
+          type: str
+          returned: always
+          sample: string-value
+        template_confirmation_comment:
+          description: Template confirmation comment
+          type: str
+          returned: always
+          sample: string-value
+        shared_user_password:
+          description: GLAuth shared user password
+          type: str
+          returned: always
+          sample: '********'
     agent_configuration:
       description: Agent configuration
       type: dict
