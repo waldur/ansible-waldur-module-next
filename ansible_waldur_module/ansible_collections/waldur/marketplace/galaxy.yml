@@ -1,6 +1,6 @@
 namespace: waldur
 name: marketplace
-version: 8.1.5-rc.13.dev.20261214205513
+version: 8.1.5-rc.13.dev.20261215104144
 readme: README.md
 authors:
 - Waldur Team <info@waldur.com>
