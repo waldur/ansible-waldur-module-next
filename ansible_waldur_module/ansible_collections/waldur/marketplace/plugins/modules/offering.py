@@ -1710,6 +1710,11 @@ resource:
       type: str
       returned: always
       sample: string-value
+    release_advisory:
+      description: Release advisory
+      type: str
+      returned: always
+      sample: string-value
     plugin_options:
       description: Plugin options
       type: dict
@@ -2899,7 +2904,7 @@ resource:
               returned: always
               sample: true
             release_changes_enabled:
-              description: 'Carry out the offering''s releases: create a resource on the release its order names and move it to another release. Takes effect only with an order-processing backend that supports release changes; the agent then reports the release_changes capability, which lets the offering publish releases.'
+              description: 'Carry out the offering''s releases: create a resource on the release its order names and move it to another release. Takes effect only with an order-processing backend that supports release changes; the agent then reports the release_changes capability, which lets customers move resources between releases.'
               type: bool
               returned: always
               sample: true
