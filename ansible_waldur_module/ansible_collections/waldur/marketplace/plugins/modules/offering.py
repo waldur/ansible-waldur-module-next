@@ -3070,6 +3070,11 @@ resource:
               type: int
               returned: always
               sample: 123
+            backend_id:
+              description: Backend ID
+              type: str
+              returned: always
+              sample: a1b2c3d4-e5f6-7890-abcd-ef1234567890
         components:
           description: A list of components items.
           type: list
@@ -3380,6 +3385,11 @@ resource:
           type: int
           returned: always
           sample: 123
+        backend_id:
+          description: Backend ID
+          type: str
+          returned: always
+          sample: a1b2c3d4-e5f6-7890-abcd-ef1234567890
     tags:
       description: A list of tags items.
       type: list

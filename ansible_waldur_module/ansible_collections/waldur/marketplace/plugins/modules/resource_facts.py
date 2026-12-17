@@ -1883,7 +1883,9 @@ resources:
       returned: always
       sample: string-value
     user_requires_reconsent:
-      description: Check if the current user needs to re-consent for this resource's offering.
+      description: 'Whether the current user is on the resource''s project team and has
+
+        not accepted the offering''s current Terms of Service.'
       type: bool
       returned: always
       sample: true

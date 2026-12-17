@@ -87,7 +87,7 @@ options:
     type: bool
     required: false
     description:
-    - Accepting terms of service
+    - 'Records the orderer''s consent to the offering''s active Terms of Service. Send true only when the user has seen and accepted them, never as a default of a client or integration: the order does not need it, and the consent decides whether the provider sees the user''s account and whether a remote offering pushes them to the remote project.'
     - This attribute cannot be updated.
   callback_url:
     type: str

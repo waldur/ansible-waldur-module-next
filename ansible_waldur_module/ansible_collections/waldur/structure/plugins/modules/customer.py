@@ -716,6 +716,11 @@ resource:
           type: int
           returned: always
           sample: 123
+        backend_id:
+          description: Backend ID
+          type: str
+          returned: always
+          sample: a1b2c3d4-e5f6-7890-abcd-ef1234567890
     display_name:
       description: Display name of the organization (includes native name if available)
       type: str
