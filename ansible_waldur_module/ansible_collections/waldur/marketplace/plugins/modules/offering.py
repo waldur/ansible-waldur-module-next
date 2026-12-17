@@ -618,6 +618,7 @@ EXAMPLES = """
         enable_resource_limit_change_requests: true
         enable_membership_sync_status: true
         enable_scim_entitlements: true
+        software_requests_enabled: true
         scim_login_nodes:
         - string-value
         scim_login_port: 8080
@@ -862,6 +863,7 @@ EXAMPLES = """
         enable_resource_limit_change_requests: true
         enable_membership_sync_status: true
         enable_scim_entitlements: true
+        software_requests_enabled: true
         scim_login_nodes:
         - string-value
         scim_login_port: 8080
@@ -1228,6 +1230,11 @@ resource:
               type: str
               returned: always
               sample: string-value
+        tracks_installation:
+          description: Whether the offering records which versions of this catalog are installed. When disabled, every version counts as available.
+          type: bool
+          returned: always
+          sample: true
     partitions:
       description: A list of partitions items.
       type: list
@@ -1913,6 +1920,11 @@ resource:
           sample: true
         enable_scim_entitlements:
           description: Include this offering in outbound SCIM user entitlement sync. Login hosts are read from scim_login_nodes. When unset or false, this offering is not pushed to the remote SCIM service even if SCIM_MEMBERSHIP_SYNC_ENABLED is on.
+          type: bool
+          returned: always
+          sample: true
+        software_requests_enabled:
+          description: Let signed-in users request installation of software from the offering's Software tab. Off when unset.
           type: bool
           returned: always
           sample: true
