@@ -2268,6 +2268,22 @@ resources:
           type: str
           returned: always
           sample: none
+    delivery_problems:
+      description: A list of delivery problems items.
+      type: list
+      returned: always
+      sample: []
+      contains:
+        problem:
+          description: Problem
+          type: str
+          returned: always
+          sample: flags_not_applied
+        reason:
+          description: Reason
+          type: str
+          returned: always
+          sample: string-value
 
 """
 

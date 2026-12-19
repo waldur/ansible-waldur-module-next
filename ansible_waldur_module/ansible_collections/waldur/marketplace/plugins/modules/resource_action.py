@@ -2123,6 +2123,22 @@ resource:
           type: str
           returned: always
           sample: none
+    delivery_problems:
+      description: A list of delivery problems items.
+      type: list
+      returned: always
+      sample: []
+      contains:
+        problem:
+          description: Problem
+          type: str
+          returned: always
+          sample: flags_not_applied
+        reason:
+          description: Reason
+          type: str
+          returned: always
+          sample: string-value
 commands:
   description: A list of HTTP requests that were made (or would be made in check mode) to execute the task.
   type: list
