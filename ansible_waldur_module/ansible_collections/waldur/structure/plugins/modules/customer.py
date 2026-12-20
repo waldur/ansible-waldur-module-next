@@ -1087,21 +1087,62 @@ resource:
       type: str
       returned: always
       sample: string-value
+    billing_price_estimate:
+      description: Billing price estimate
+      type: dict
+      returned: always
+      sample: {}
+      contains:
+        total:
+          description: Total
+          type: str
+          returned: always
+          sample: '12.34'
+        current:
+          description: Current
+          type: str
+          returned: always
+          sample: '12.34'
+        tax:
+          description: Tax
+          type: str
+          returned: always
+          sample: '12.34'
+        tax_current:
+          description: Tax current
+          type: str
+          returned: always
+          sample: '12.34'
     is_service_provider:
       description: Is service provider
       type: bool
       returned: always
       sample: true
-    service_provider:
-      description: Service provider URL
-      type: str
-      returned: always
-      sample: https://api.example.com/api/service-provider/a1b2c3d4-e5f6-7890-abcd-ef1234567890/
     service_provider_uuid:
       description: Service provider UUID
       type: str
       returned: always
       sample: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+    service_provider:
+      description: Service provider URL
+      type: str
+      returned: always
+      sample: https://api.example.com/api/service-provider/a1b2c3d4-e5f6-7890-abcd-ef1234567890/
+    has_affiliate_links:
+      description: Has affiliate links
+      type: bool
+      returned: always
+      sample: true
+    customer_credit:
+      description: Customer credit
+      type: str
+      returned: always
+      sample: string-value
+    customer_unallocated_credit:
+      description: Customer unallocated credit
+      type: str
+      returned: always
+      sample: string-value
     payment_profiles:
       description: A list of payment profiles items.
       type: list
@@ -1169,57 +1210,16 @@ resource:
           type: bool
           returned: always
           sample: true
-    customer_credit:
-      description: Customer credit
-      type: str
-      returned: always
-      sample: string-value
-    customer_unallocated_credit:
-      description: Customer unallocated credit
-      type: str
-      returned: always
-      sample: string-value
-    has_affiliate_links:
-      description: Has affiliate links
-      type: bool
-      returned: always
-      sample: true
-    billing_price_estimate:
-      description: Billing price estimate
-      type: dict
-      returned: always
-      sample: {}
-      contains:
-        total:
-          description: Total
-          type: str
-          returned: always
-          sample: '12.34'
-        current:
-          description: Current
-          type: str
-          returned: always
-          sample: '12.34'
-        tax:
-          description: Tax
-          type: str
-          returned: always
-          sample: '12.34'
-        tax_current:
-          description: Tax current
-          type: str
-          returned: always
-          sample: '12.34'
-    has_active_helpdesk:
-      description: Has active helpdesk
-      type: bool
-      returned: always
-      sample: true
     call_managing_organization_uuid:
       description: Call managing organization UUID
       type: str
       returned: always
       sample: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+    has_active_helpdesk:
+      description: Has active helpdesk
+      type: bool
+      returned: always
+      sample: true
 commands:
   description: A list of HTTP requests that were made (or would be made in check mode) to execute the task.
   type: list

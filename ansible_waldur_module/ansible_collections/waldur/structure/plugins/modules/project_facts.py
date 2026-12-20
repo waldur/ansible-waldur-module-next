@@ -333,11 +333,6 @@ resource:
       type: str
       returned: always
       sample: https://api.example.com/api/image/a1b2c3d4-e5f6-7890-abcd-ef1234567890/
-    resources_count:
-      description: Number of active resources in this project
-      type: int
-      returned: always
-      sample: 123
     project_metadata:
       description: 'Answers to the customer''s project-metadata checklist (read-only): the latest answer per question.'
       type: list
@@ -585,16 +580,6 @@ resource:
       type: str
       returned: always
       sample: string-value
-    project_credit:
-      description: Project credit
-      type: float
-      returned: always
-      sample: 123.45
-    marketplace_resource_count:
-      description: Marketplace resource count
-      type: dict
-      returned: always
-      sample: {}
     billing_price_estimate:
       description: Billing price estimate
       type: dict
@@ -621,6 +606,21 @@ resource:
           type: str
           returned: always
           sample: '12.34'
+    project_credit:
+      description: Project credit
+      type: float
+      returned: always
+      sample: 123.45
+    marketplace_resource_count:
+      description: Marketplace resource count
+      type: dict
+      returned: always
+      sample: {}
+    resources_count:
+      description: Number of active resources in this project
+      type: int
+      returned: always
+      sample: 123
     has_metrics:
       description: Has metrics
       type: bool

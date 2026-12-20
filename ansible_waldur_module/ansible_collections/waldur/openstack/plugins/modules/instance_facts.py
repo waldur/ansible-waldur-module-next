@@ -1005,27 +1005,6 @@ resources:
       type: dict
       returned: always
       sample: {}
-    rancher_cluster:
-      description: Rancher cluster
-      type: dict
-      returned: always
-      sample: {}
-      contains:
-        uuid:
-          description: UUID
-          type: str
-          returned: always
-          sample: a1b2c3d4-e5f6-7890-abcd-ef1234567890
-        name:
-          description: Name
-          type: str
-          returned: always
-          sample: My-Awesome-instance
-        marketplace_uuid:
-          description: Marketplace UUID
-          type: str
-          returned: always
-          sample: a1b2c3d4-e5f6-7890-abcd-ef1234567890
     marketplace_offering_uuid:
       description: Marketplace offering UUID
       type: str
@@ -1081,6 +1060,27 @@ resources:
       type: bool
       returned: always
       sample: true
+    rancher_cluster:
+      description: Rancher cluster
+      type: dict
+      returned: always
+      sample: {}
+      contains:
+        uuid:
+          description: UUID
+          type: str
+          returned: always
+          sample: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+        name:
+          description: Name
+          type: str
+          returned: always
+          sample: My-Awesome-instance
+        marketplace_uuid:
+          description: Marketplace UUID
+          type: str
+          returned: always
+          sample: a1b2c3d4-e5f6-7890-abcd-ef1234567890
 
 """
 

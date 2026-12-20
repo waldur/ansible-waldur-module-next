@@ -1192,27 +1192,6 @@ resource:
       type: dict
       returned: always
       sample: {}
-    rancher_cluster:
-      description: Rancher cluster
-      type: dict
-      returned: always
-      sample: {}
-      contains:
-        uuid:
-          description: UUID
-          type: str
-          returned: always
-          sample: a1b2c3d4-e5f6-7890-abcd-ef1234567890
-        name:
-          description: Name
-          type: str
-          returned: always
-          sample: My-Awesome-Resource
-        marketplace_uuid:
-          description: Marketplace UUID
-          type: str
-          returned: always
-          sample: a1b2c3d4-e5f6-7890-abcd-ef1234567890
     marketplace_offering_uuid:
       description: Marketplace offering UUID
       type: str
@@ -1268,6 +1247,27 @@ resource:
       type: bool
       returned: always
       sample: true
+    rancher_cluster:
+      description: Rancher cluster
+      type: dict
+      returned: always
+      sample: {}
+      contains:
+        uuid:
+          description: UUID
+          type: str
+          returned: always
+          sample: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+        name:
+          description: Name
+          type: str
+          returned: always
+          sample: My-Awesome-Resource
+        marketplace_uuid:
+          description: Marketplace UUID
+          type: str
+          returned: always
+          sample: a1b2c3d4-e5f6-7890-abcd-ef1234567890
 commands:
   description: A list of HTTP requests that were made (or would be made in check mode) to execute the task.
   type: list
@@ -1340,13 +1340,13 @@ RUNNER_CONTEXT = {
     "update_url": None,
     "update_fields": ["description", "name"],
     "attribute_param_names": [
-        "security_groups",
-        "system_volume_type",
         "data_volume_type",
+        "security_groups",
         "flavor",
-        "availability_zone",
-        "ssh_public_key",
         "image",
+        "ssh_public_key",
+        "availability_zone",
+        "system_volume_type",
         "config_drive",
         "connect_directly_to_external_network",
         "data_volume_size",
