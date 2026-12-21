@@ -1,6 +1,6 @@
 namespace: waldur
 name: openstack
-version: 8.1.5-rc.14.dev.20261221205501
+version: 8.1.5-rc.14.dev.20261221224626
 readme: README.md
 authors:
 - Waldur Team <info@waldur.com>
