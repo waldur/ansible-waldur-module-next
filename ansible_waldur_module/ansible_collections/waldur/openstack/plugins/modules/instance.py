@@ -1340,11 +1340,11 @@ RUNNER_CONTEXT = {
     "update_url": None,
     "update_fields": ["description", "name"],
     "attribute_param_names": [
-        "security_groups",
+        "ssh_public_key",
         "flavor",
         "image",
+        "security_groups",
         "availability_zone",
-        "ssh_public_key",
         "system_volume_type",
         "data_volume_type",
         "config_drive",
