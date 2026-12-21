@@ -3153,6 +3153,11 @@ resource:
               type: str
               returned: always
               sample: string-value
+        resources_count:
+          description: Resources count
+          type: int
+          returned: always
+          sample: 123
         prices:
           description: Prices
           type: dict
@@ -3168,11 +3173,6 @@ resource:
           type: dict
           returned: always
           sample: {}
-        resources_count:
-          description: Resources count
-          type: int
-          returned: always
-          sample: 123
         plan_type:
           description: Plan type
           type: str
@@ -3256,21 +3256,6 @@ resource:
       sample: null
     scope_error_message:
       description: Scope error message
-      type: str
-      returned: always
-      sample: string-value
-    scope_resource:
-      description: Scope resource URL
-      type: str
-      returned: always
-      sample: https://api.example.com/api/scope-resource/a1b2c3d4-e5f6-7890-abcd-ef1234567890/
-    scope_resource_uuid:
-      description: Scope resource UUID
-      type: str
-      returned: always
-      sample: a1b2c3d4-e5f6-7890-abcd-ef1234567890
-    scope_resource_name:
-      description: Scope resource name
       type: str
       returned: always
       sample: string-value
@@ -3423,21 +3408,6 @@ resource:
       type: str
       returned: always
       sample: https://api.example.com/api/image/a1b2c3d4-e5f6-7890-abcd-ef1234567890/
-    total_customers:
-      description: Total customers
-      type: int
-      returned: always
-      sample: 123
-    total_cost:
-      description: Total cost
-      type: int
-      returned: always
-      sample: 123
-    total_cost_estimated:
-      description: Total cost estimated
-      type: int
-      returned: always
-      sample: 123
     parent_description:
       description: Parent description
       type: str
@@ -3543,6 +3513,36 @@ resource:
       sample: string-value
     template_version:
       description: Template version
+      type: int
+      returned: always
+      sample: 123
+    total_cost:
+      description: Total cost
+      type: int
+      returned: always
+      sample: 123
+    total_cost_estimated:
+      description: Total cost estimated
+      type: int
+      returned: always
+      sample: 123
+    scope_resource:
+      description: Scope resource URL
+      type: str
+      returned: always
+      sample: https://api.example.com/api/scope-resource/a1b2c3d4-e5f6-7890-abcd-ef1234567890/
+    scope_resource_uuid:
+      description: Scope resource UUID
+      type: str
+      returned: always
+      sample: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+    scope_resource_name:
+      description: Scope resource name
+      type: str
+      returned: always
+      sample: string-value
+    total_customers:
+      description: Total customers
       type: int
       returned: always
       sample: 123

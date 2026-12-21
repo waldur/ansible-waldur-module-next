@@ -1987,6 +1987,11 @@ resources:
               type: str
               returned: always
               sample: string-value
+        resources_count:
+          description: Resources count
+          type: int
+          returned: always
+          sample: 123
         prices:
           description: Prices
           type: dict
@@ -2002,11 +2007,6 @@ resources:
           type: dict
           returned: always
           sample: {}
-        resources_count:
-          description: Resources count
-          type: int
-          returned: always
-          sample: 123
         plan_type:
           description: Plan type
           type: str
@@ -2090,21 +2090,6 @@ resources:
       sample: null
     scope_error_message:
       description: Scope error message
-      type: str
-      returned: always
-      sample: string-value
-    scope_resource:
-      description: Scope resource URL
-      type: str
-      returned: always
-      sample: https://api.example.com/api/scope-resource/a1b2c3d4-e5f6-7890-abcd-ef1234567890/
-    scope_resource_uuid:
-      description: Scope resource UUID
-      type: str
-      returned: always
-      sample: a1b2c3d4-e5f6-7890-abcd-ef1234567890
-    scope_resource_name:
-      description: Scope resource name
       type: str
       returned: always
       sample: string-value
@@ -2252,21 +2237,6 @@ resources:
       type: str
       returned: always
       sample: https://api.example.com/api/image/a1b2c3d4-e5f6-7890-abcd-ef1234567890/
-    total_customers:
-      description: Total customers
-      type: int
-      returned: always
-      sample: 123
-    total_cost:
-      description: Total cost
-      type: int
-      returned: always
-      sample: 123
-    total_cost_estimated:
-      description: Total cost estimated
-      type: int
-      returned: always
-      sample: 123
     parent_description:
       description: Parent description
       type: str
@@ -2377,11 +2347,6 @@ resources:
       sample: true
     is_accessible:
       description: Is accessible
-      type: bool
-      returned: always
-      sample: true
-    open_for_proposals:
-      description: Open for proposals
       type: bool
       returned: always
       sample: true
@@ -2517,6 +2482,26 @@ resources:
           type: str
           returned: always
           sample: https://api.example.com/api/service-provider/a1b2c3d4-e5f6-7890-abcd-ef1234567890/
+    open_for_proposals:
+      description: Offering can be requested via a proposal in an active call with an open or upcoming round.
+      type: bool
+      returned: always
+      sample: true
+    scope_resource:
+      description: Scope resource URL
+      type: str
+      returned: always
+      sample: https://api.example.com/api/scope-resource/a1b2c3d4-e5f6-7890-abcd-ef1234567890/
+    scope_resource_uuid:
+      description: Scope resource UUID
+      type: str
+      returned: always
+      sample: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+    scope_resource_name:
+      description: Scope resource name
+      type: str
+      returned: always
+      sample: string-value
 
 """
 

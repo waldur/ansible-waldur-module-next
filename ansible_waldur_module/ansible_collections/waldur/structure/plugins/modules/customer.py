@@ -771,16 +771,6 @@ resource:
       type: bool
       returned: always
       sample: true
-    vat_percent:
-      description: VAT percent calculated from EU VAT rules, when VAT taxation is on.
-      type: str
-      returned: always
-      sample: '12.34'
-    vat_rule:
-      description: Which EU VAT rule picked vat_percent, or why it cannot be calculated.
-      type: str
-      returned: always
-      sample: string-value
     accounting_start_date:
       description: Accounting start date
       type: str
@@ -1140,6 +1130,16 @@ resource:
       sample: string-value
     customer_unallocated_credit:
       description: Customer unallocated credit
+      type: str
+      returned: always
+      sample: string-value
+    vat_percent:
+      description: VAT percent calculated from EU VAT rules, when VAT taxation is on.
+      type: str
+      returned: always
+      sample: '12.34'
+    vat_rule:
+      description: Which EU VAT rule picked vat_percent, or why it cannot be calculated.
       type: str
       returned: always
       sample: string-value

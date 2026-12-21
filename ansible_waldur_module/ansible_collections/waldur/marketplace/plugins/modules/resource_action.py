@@ -1916,16 +1916,6 @@ resource:
           type: int
           returned: always
           sample: 123
-    has_api_keys:
-      description: Whether the resource owns any API keys, so the portal can offer key management without knowing which backend serves the resource.
-      type: bool
-      returned: always
-      sample: '********'
-    api_key_counts:
-      description: 'How many keys the resource has in each state, deleted ones left out, as {state: count}. States with no keys are absent.'
-      type: dict
-      returned: always
-      sample: '********'
     offering_account_settings:
       description: Offering account settings
       type: dict
@@ -2123,6 +2113,16 @@ resource:
           type: str
           returned: always
           sample: none
+    has_api_keys:
+      description: Whether the resource owns any API keys, so the portal can offer key management without knowing which backend serves the resource.
+      type: bool
+      returned: always
+      sample: '********'
+    api_key_counts:
+      description: 'How many keys the resource has in each state, deleted ones left out, as {state: count}. States with no keys are absent.'
+      type: dict
+      returned: always
+      sample: '********'
     delivery_problems:
       description: A list of delivery problems items.
       type: list
