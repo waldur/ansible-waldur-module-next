@@ -1341,9 +1341,9 @@ RUNNER_CONTEXT = {
     "update_fields": ["description", "name"],
     "attribute_param_names": [
         "image",
-        "security_groups",
         "system_volume_type",
         "data_volume_type",
+        "security_groups",
         "flavor",
         "availability_zone",
         "ssh_public_key",
