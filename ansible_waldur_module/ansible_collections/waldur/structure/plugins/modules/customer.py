@@ -781,11 +781,6 @@ resource:
       type: int
       returned: always
       sample: 123
-    users_count:
-      description: Number of users with access to this organization
-      type: int
-      returned: always
-      sample: 123
     sponsor_number:
       description: External ID of the sponsor covering the costs
       type: int
@@ -1077,6 +1072,11 @@ resource:
       type: str
       returned: always
       sample: string-value
+    users_count:
+      description: Number of users with access to this organization
+      type: int
+      returned: always
+      sample: 123
     billing_price_estimate:
       description: Billing price estimate
       type: dict

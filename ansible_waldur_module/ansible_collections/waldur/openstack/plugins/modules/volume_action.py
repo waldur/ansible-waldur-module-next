@@ -289,11 +289,6 @@ resource:
       type: str
       returned: always
       sample: string-value
-    instance_marketplace_uuid:
-      description: Instance marketplace UUID
-      type: str
-      returned: always
-      sample: a1b2c3d4-e5f6-7890-abcd-ef1234567890
     tenant:
       description: Tenant URL
       type: str
@@ -364,6 +359,11 @@ resource:
       type: bool
       returned: always
       sample: true
+    instance_marketplace_uuid:
+      description: Instance marketplace UUID
+      type: str
+      returned: always
+      sample: a1b2c3d4-e5f6-7890-abcd-ef1234567890
 commands:
   description: A list of HTTP requests that were made (or would be made in check mode) to execute the task.
   type: list

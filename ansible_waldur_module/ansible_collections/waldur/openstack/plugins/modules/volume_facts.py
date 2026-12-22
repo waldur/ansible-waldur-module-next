@@ -359,11 +359,6 @@ resources:
       type: str
       returned: always
       sample: string-value
-    instance_marketplace_uuid:
-      description: Instance marketplace UUID
-      type: str
-      returned: always
-      sample: a1b2c3d4-e5f6-7890-abcd-ef1234567890
     tenant:
       description: Tenant URL
       type: str
@@ -434,6 +429,11 @@ resources:
       type: bool
       returned: always
       sample: true
+    instance_marketplace_uuid:
+      description: Instance marketplace UUID
+      type: str
+      returned: always
+      sample: a1b2c3d4-e5f6-7890-abcd-ef1234567890
 
 """
 

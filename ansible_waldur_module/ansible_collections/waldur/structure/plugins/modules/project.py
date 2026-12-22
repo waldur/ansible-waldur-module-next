@@ -451,62 +451,6 @@ resource:
       type: str
       returned: always
       sample: https://api.example.com/api/image/a1b2c3d4-e5f6-7890-abcd-ef1234567890/
-    project_metadata:
-      description: 'Answers to the customer''s project-metadata checklist (read-only): the latest answer per question.'
-      type: list
-      returned: always
-      sample: []
-      contains:
-        question_uuid:
-          description: Question UUID
-          type: str
-          returned: always
-          sample: a1b2c3d4-e5f6-7890-abcd-ef1234567890
-        question:
-          description: Question description.
-          type: str
-          returned: always
-          sample: string-value
-        question_type:
-          description: Question type
-          type: str
-          returned: always
-          sample: string-value
-        answer:
-          description: Human-readable answer value; select-type option UUIDs are resolved to their labels.
-          type: str
-          returned: always
-          sample: null
-        min_value:
-          description: Min value
-          type: str
-          returned: always
-          sample: '12.34'
-        max_value:
-          description: Max value
-          type: str
-          returned: always
-          sample: '12.34'
-        likert_scale_length:
-          description: Likert scale length
-          type: int
-          returned: always
-          sample: 123
-        likert_low_label:
-          description: Likert low label
-          type: str
-          returned: always
-          sample: string-value
-        likert_high_label:
-          description: Likert high label
-          type: str
-          returned: always
-          sample: string-value
-        modified:
-          description: When this answer was last saved.
-          type: str
-          returned: always
-          sample: '2023-10-01T12:00:00Z'
     max_service_accounts:
       description: Maximum number of service accounts allowed
       type: int
@@ -698,6 +642,62 @@ resource:
       type: str
       returned: always
       sample: string-value
+    project_metadata:
+      description: 'Answers to the customer''s project-metadata checklist (read-only): the latest answer per question.'
+      type: list
+      returned: always
+      sample: []
+      contains:
+        question_uuid:
+          description: Question UUID
+          type: str
+          returned: always
+          sample: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+        question:
+          description: Question description.
+          type: str
+          returned: always
+          sample: string-value
+        question_type:
+          description: Question type
+          type: str
+          returned: always
+          sample: string-value
+        answer:
+          description: Human-readable answer value; select-type option UUIDs are resolved to their labels.
+          type: str
+          returned: always
+          sample: null
+        min_value:
+          description: Min value
+          type: str
+          returned: always
+          sample: '12.34'
+        max_value:
+          description: Max value
+          type: str
+          returned: always
+          sample: '12.34'
+        likert_scale_length:
+          description: Likert scale length
+          type: int
+          returned: always
+          sample: 123
+        likert_low_label:
+          description: Likert low label
+          type: str
+          returned: always
+          sample: string-value
+        likert_high_label:
+          description: Likert high label
+          type: str
+          returned: always
+          sample: string-value
+        modified:
+          description: When this answer was last saved.
+          type: str
+          returned: always
+          sample: '2023-10-01T12:00:00Z'
     billing_price_estimate:
       description: Billing price estimate
       type: dict

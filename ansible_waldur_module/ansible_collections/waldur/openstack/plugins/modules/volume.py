@@ -354,11 +354,6 @@ resource:
       type: str
       returned: always
       sample: string-value
-    instance_marketplace_uuid:
-      description: Instance marketplace UUID
-      type: str
-      returned: always
-      sample: a1b2c3d4-e5f6-7890-abcd-ef1234567890
     tenant:
       description: Tenant URL
       type: str
@@ -429,6 +424,11 @@ resource:
       type: bool
       returned: always
       sample: true
+    instance_marketplace_uuid:
+      description: Instance marketplace UUID
+      type: str
+      returned: always
+      sample: a1b2c3d4-e5f6-7890-abcd-ef1234567890
 commands:
   description: A list of HTTP requests that were made (or would be made in check mode) to execute the task.
   type: list
@@ -485,9 +485,9 @@ RUNNER_CONTEXT = {
     "update_url": None,
     "update_fields": ["bootable", "description", "name"],
     "attribute_param_names": [
-        "image",
         "type",
         "availability_zone",
+        "image",
         "description",
         "name",
         "size",
