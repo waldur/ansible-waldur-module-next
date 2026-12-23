@@ -17,7 +17,7 @@ DOCUMENTATION = """
 ---
 module: subnet
 short_description: Manage OpenStack subnets in Waldur.
-description: 'When the resource already exists, the following fields can be updated: allocation_pools, cidr, description, disable_gateway, dns_nameservers, gateway_ip, host_routes, ipv6_address_mode, ipv6_ra_mode, name, router, skip_router_connection.'
+description: 'When the resource already exists, the following fields can be updated: allocation_pools, cidr, description, disable_gateway, dns_nameservers, gateway_ip, host_routes, ipv6_address_mode, ipv6_ra_mode, name, router.'
 author: Waldur Team
 options:
   access_token:
@@ -123,7 +123,9 @@ options:
   skip_router_connection:
     type: bool
     required: false
-    description: 'Create the subnet without attaching it to a router. Off by default, so an omitted field behaves exactly as before: Waldur attaches the subnet to a router of the tenant.'
+    description:
+    - 'Create the subnet without attaching it to a router. Off by default, so an omitted field behaves exactly as before: Waldur attaches the subnet to a router of the tenant.'
+    - This attribute cannot be updated.
     default: false
 requirements:
 - python >= 3.9
@@ -606,7 +608,6 @@ RUNNER_CONTEXT = {
         "ipv6_ra_mode",
         "name",
         "router",
-        "skip_router_connection",
     ],
     "update_actions": {},
     "resolvers": {
