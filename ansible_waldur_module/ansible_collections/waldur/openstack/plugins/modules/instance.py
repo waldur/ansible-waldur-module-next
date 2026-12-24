@@ -1341,11 +1341,11 @@ RUNNER_CONTEXT = {
     "update_fields": ["description", "name"],
     "attribute_param_names": [
         "flavor",
-        "ssh_public_key",
         "data_volume_type",
         "system_volume_type",
-        "security_groups",
         "availability_zone",
+        "ssh_public_key",
+        "security_groups",
         "image",
         "config_drive",
         "connect_directly_to_external_network",
