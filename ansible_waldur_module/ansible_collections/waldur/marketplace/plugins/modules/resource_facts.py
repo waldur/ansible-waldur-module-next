@@ -37,6 +37,10 @@ options:
     description: The name or UUID of the parent project.
     type: str
     required: false
+  award_call_uuid:
+    description: Matches only what the caller sees as its provider.
+    type: str
+    required: false
   backend_id:
     description: Backend ID
     type: str
@@ -69,9 +73,17 @@ options:
     description: Downscaled
     type: bool
     required: false
+  effective_end_date_before:
+    description: Resources whose resource_effective_end_date is on or before this date. A resource without an end date never matches.
+    type: str
+    required: false
   flavor_name:
     description: Flavor name
     type: str
+    required: false
+  from_award:
+    description: 'Resources an awarded proposal is given, once their order is approved: those waiting for approval and those refused are left out. Matches only what the caller sees as its provider.'
+    type: bool
     required: false
   has_terminate_date:
     description: Has termination date
@@ -1289,13 +1301,18 @@ resources:
               type: str
               returned: always
               sample: string-value
+            requested_offering_uuid:
+              description: The call's offering the resource is awarded on.
+              type: str
+              returned: always
+              sample: a1b2c3d4-e5f6-7890-abcd-ef1234567890
             awarded_limits:
               description: What the award grants on the order's offering.
               type: dict
               returned: always
               sample: {}
             requested_limits:
-              description: What the applicant asked for; null for an item the call manager added.
+              description: What the applicant asked for on the awarded offering; null for an item the call manager added or moved from another offering.
               type: dict
               returned: always
               sample: {}
@@ -1847,13 +1864,18 @@ resources:
               type: str
               returned: always
               sample: string-value
+            requested_offering_uuid:
+              description: The call's offering the resource is awarded on.
+              type: str
+              returned: always
+              sample: a1b2c3d4-e5f6-7890-abcd-ef1234567890
             awarded_limits:
               description: What the award grants on the order's offering.
               type: dict
               returned: always
               sample: {}
             requested_limits:
-              description: What the applicant asked for; null for an item the call manager added.
+              description: What the applicant asked for on the awarded offering; null for an item the call manager added or moved from another offering.
               type: dict
               returned: always
               sample: {}
@@ -2268,6 +2290,62 @@ resources:
       type: dict
       returned: always
       sample: '********'
+    award:
+      description: Award
+      type: dict
+      returned: always
+      sample: {}
+      contains:
+        proposal_uuid:
+          description: Proposal UUID
+          type: str
+          returned: always
+          sample: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+        proposal_name:
+          description: Proposal name
+          type: str
+          returned: always
+          sample: string-value
+        call_uuid:
+          description: Call UUID
+          type: str
+          returned: always
+          sample: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+        call_name:
+          description: Call name
+          type: str
+          returned: always
+          sample: string-value
+        round_name:
+          description: Round name
+          type: str
+          returned: always
+          sample: string-value
+        requested_offering_uuid:
+          description: The call's offering the resource is awarded on.
+          type: str
+          returned: always
+          sample: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+        awarded_limits:
+          description: What the award grants on the order's offering.
+          type: dict
+          returned: always
+          sample: {}
+        requested_limits:
+          description: What the applicant asked for on the awarded offering; null for an item the call manager added or moved from another offering.
+          type: dict
+          returned: always
+          sample: {}
+        can_read:
+          description: Whether the viewer may open the proposal.
+          type: bool
+          returned: always
+          sample: true
+        open_run_phase:
+          description: 'The phase of the proposal''s open run, as on the proposal: an extension that was asked for, or the closing with its final report. Null when none is open.'
+          type: str
+          returned: always
+          sample: null
     delivery_problems:
       description: A list of delivery problems items.
       type: list
@@ -2292,6 +2370,7 @@ ARGUMENT_SPEC = {
     "api_url": {"type": "str", "required": True},
     "name": {"type": "str"},
     "project": {"type": "str"},
+    "award_call_uuid": {"type": "str"},
     "backend_id": {"type": "str"},
     "category_uuid": {"type": "str"},
     "component_count": {"type": "float"},
@@ -2300,7 +2379,9 @@ ARGUMENT_SPEC = {
     "customer": {"type": "str"},
     "customer_uuid": {"type": "str"},
     "downscaled": {"type": "bool"},
+    "effective_end_date_before": {"type": "str"},
     "flavor_name": {"type": "str"},
+    "from_award": {"type": "bool"},
     "has_terminate_date": {"type": "bool"},
     "image_name": {"type": "str"},
     "is_attached": {"type": "bool"},
@@ -2353,6 +2434,7 @@ RUNNER_CONTEXT = {
     },
     "many": True,
     "inferred_filter_params": [
+        "award_call_uuid",
         "backend_id",
         "category_uuid",
         "component_count",
@@ -2361,7 +2443,9 @@ RUNNER_CONTEXT = {
         "customer",
         "customer_uuid",
         "downscaled",
+        "effective_end_date_before",
         "flavor_name",
+        "from_award",
         "has_terminate_date",
         "image_name",
         "is_attached",

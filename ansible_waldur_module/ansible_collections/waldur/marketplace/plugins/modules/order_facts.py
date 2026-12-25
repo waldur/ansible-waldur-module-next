@@ -702,13 +702,18 @@ resources:
           type: str
           returned: always
           sample: string-value
+        requested_offering_uuid:
+          description: The call's offering the resource is awarded on.
+          type: str
+          returned: always
+          sample: a1b2c3d4-e5f6-7890-abcd-ef1234567890
         awarded_limits:
           description: What the award grants on the order's offering.
           type: dict
           returned: always
           sample: {}
         requested_limits:
-          description: What the applicant asked for; null for an item the call manager added.
+          description: What the applicant asked for on the awarded offering; null for an item the call manager added or moved from another offering.
           type: dict
           returned: always
           sample: {}
