@@ -698,6 +698,42 @@ resource:
           type: str
           returned: always
           sample: '2023-10-01T12:00:00Z'
+    team:
+      description: Active roles on the project, one entry per user and role. Null when the current user may not list the project's team. Loaded only when requested with field=team.
+      type: list
+      returned: always
+      sample: []
+      contains:
+        user_uuid:
+          description: User UUID
+          type: str
+          returned: always
+          sample: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+        user_full_name:
+          description: User full name
+          type: str
+          returned: always
+          sample: string-value
+        user_username:
+          description: User username
+          type: str
+          returned: always
+          sample: string-value
+        user_email:
+          description: User email
+          type: str
+          returned: always
+          sample: alice@example.com
+        role_name:
+          description: Role name
+          type: str
+          returned: always
+          sample: string-value
+        role_uuid:
+          description: Role UUID
+          type: str
+          returned: always
+          sample: a1b2c3d4-e5f6-7890-abcd-ef1234567890
     billing_price_estimate:
       description: Billing price estimate
       type: dict

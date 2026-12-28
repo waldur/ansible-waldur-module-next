@@ -151,6 +151,10 @@ options:
     description: Slug
     type: str
     required: false
+  staff_notes:
+    description: Staff notes contain the given text. Only staff and support users may filter by it; for others it matches nothing.
+    type: str
+    required: false
   start_date_after:
     description: Return projects whose start date is on or after the given date.
     type: str
@@ -164,7 +168,7 @@ options:
     type: bool
     required: false
   user_role:
-    description: Role name or UUID; narrows user_uuid_with_active_role to that role and its organization copies.
+    description: Role name or UUID, with its organization copies. Narrows user_uuid_with_active_role to that role; on its own, projects where anyone holds it. Only teams the current user may list are searched.
     type: str
     required: false
   user_uuid:
@@ -580,6 +584,42 @@ resource:
           type: str
           returned: always
           sample: '2023-10-01T12:00:00Z'
+    team:
+      description: Active roles on the project, one entry per user and role. Null when the current user may not list the project's team. Loaded only when requested with field=team.
+      type: list
+      returned: always
+      sample: []
+      contains:
+        user_uuid:
+          description: User UUID
+          type: str
+          returned: always
+          sample: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+        user_full_name:
+          description: User full name
+          type: str
+          returned: always
+          sample: string-value
+        user_username:
+          description: User username
+          type: str
+          returned: always
+          sample: string-value
+        user_email:
+          description: User email
+          type: str
+          returned: always
+          sample: alice@example.com
+        role_name:
+          description: Role name
+          type: str
+          returned: always
+          sample: string-value
+        role_uuid:
+          description: Role UUID
+          type: str
+          returned: always
+          sample: a1b2c3d4-e5f6-7890-abcd-ef1234567890
     billing_price_estimate:
       description: Billing price estimate
       type: dict
@@ -703,6 +743,7 @@ ARGUMENT_SPEC = {
     "science_domain_uuid": {"type": "str"},
     "science_sub_domain_uuid": {"type": "str"},
     "slug": {"type": "str"},
+    "staff_notes": {"type": "str"},
     "start_date_after": {"type": "str"},
     "start_date_before": {"type": "str"},
     "started": {"type": "bool"},
@@ -755,6 +796,7 @@ RUNNER_CONTEXT = {
         "science_domain_uuid",
         "science_sub_domain_uuid",
         "slug",
+        "staff_notes",
         "start_date_after",
         "start_date_before",
         "started",
