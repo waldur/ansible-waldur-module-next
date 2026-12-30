@@ -156,6 +156,11 @@ resources:
       type: int
       returned: always
       sample: 20480
+    pci_aliases:
+      description: Number of PCI devices, such as GPUs, by alias.
+      type: dict
+      returned: always
+      sample: {}
     backend_id:
       description: Backend ID
       type: str

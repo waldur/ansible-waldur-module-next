@@ -1333,6 +1333,11 @@ resources:
           type: bool
           returned: always
           sample: true
+        bill_flavor_gpus:
+          description: Bill GPUs by usage. The GPU model and count are read from pci_passthrough:alias in the server's flavor, for example B200_180G:1. Each model needs a usage component whose type is that name (B200_180G). Stopped servers keep their GPUs and stay billed for them, whatever bill_inactive_instances says; offloaded servers do not.
+          type: bool
+          returned: always
+          sample: true
         deployment_mode:
           description: Rancher deployment mode
           type: str

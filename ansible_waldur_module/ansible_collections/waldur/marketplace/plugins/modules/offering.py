@@ -665,6 +665,7 @@ EXAMPLES = """
         instance_metrics_poll_interval_minutes: 123
         billing_source: quota
         bill_inactive_instances: true
+        bill_flavor_gpus: true
         deployment_mode: self_managed
         flavors_regex: string-value
         openstack_offering_uuid_list:
@@ -910,6 +911,7 @@ EXAMPLES = """
         instance_metrics_poll_interval_minutes: 123
         billing_source: quota
         bill_inactive_instances: true
+        bill_flavor_gpus: true
         deployment_mode: self_managed
         flavors_regex: string-value
         openstack_offering_uuid_list:
@@ -2140,6 +2142,11 @@ resource:
           sample: quota
         bill_inactive_instances:
           description: 'Bill the cores, RAM and other compute of instances that are not running (SHUTOFF, SUSPENDED, SHELVED, SHELVED_OFFLOADED) under usage-based billing (default: true). Storage is billed either way.'
+          type: bool
+          returned: always
+          sample: true
+        bill_flavor_gpus:
+          description: Bill GPUs by usage. The GPU model and count are read from pci_passthrough:alias in the server's flavor, for example B200_180G:1. Each model needs a usage component whose type is that name (B200_180G). Stopped servers keep their GPUs and stay billed for them, whatever bill_inactive_instances says; offloaded servers do not.
           type: bool
           returned: always
           sample: true
