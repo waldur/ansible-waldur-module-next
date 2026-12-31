@@ -332,6 +332,16 @@ resource:
       type: bool
       returned: always
       sample: true
+    membership_review_enabled:
+      description: Review project members every quarter. Empty follows the organization.
+      type: bool
+      returned: always
+      sample: true
+    customer_membership_review_enabled:
+      description: The organization's setting, followed while the project's own is empty.
+      type: bool
+      returned: always
+      sample: true
     image:
       description: Image URL
       type: str

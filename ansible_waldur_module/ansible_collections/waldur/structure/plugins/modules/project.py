@@ -17,7 +17,7 @@ DOCUMENTATION = """
 ---
 module: project
 short_description: Manage project resources.
-description: 'When the resource already exists, the following fields can be updated: affiliation_uuid, backend_id, description, end_date, grace_period_days, image, is_industry, kind, name, oecd_fos_2007_code, science_sub_domain, slug, staff_notes, start_date, type, user_affiliations, user_assurance_levels, user_email_patterns, user_identity_sources, user_nationalities, user_organization_types.'
+description: 'When the resource already exists, the following fields can be updated: affiliation_uuid, backend_id, description, end_date, grace_period_days, image, is_industry, kind, membership_review_enabled, name, oecd_fos_2007_code, science_sub_domain, slug, staff_notes, start_date, type, user_affiliations, user_assurance_levels, user_email_patterns, user_identity_sources, user_nationalities, user_organization_types.'
 author: Waldur Team
 options:
   access_token:
@@ -137,6 +137,10 @@ options:
     type: bool
     required: false
     description: Is industry
+  membership_review_enabled:
+    type: bool
+    required: false
+    description: Review project members every quarter. Empty follows the organization.
   image:
     type: str
     required: false
@@ -213,6 +217,7 @@ EXAMPLES = """
       end_date: '2023-10-01'
       oecd_fos_2007_code: {}
       is_industry: true
+      membership_review_enabled: true
       image: string-value
       kind: default
       staff_notes: string-value
@@ -249,6 +254,7 @@ EXAMPLES = """
       end_date: '2023-10-01'
       oecd_fos_2007_code: {}
       is_industry: true
+      membership_review_enabled: true
       image: string-value
       kind: default
       staff_notes: string-value
@@ -285,6 +291,7 @@ EXAMPLES = """
       end_date: '2023-10-01'
       oecd_fos_2007_code: {}
       is_industry: true
+      membership_review_enabled: true
       image: string-value
       kind: default
       staff_notes: string-value
@@ -443,6 +450,16 @@ resource:
       sample: string-value
     is_industry:
       description: Is industry
+      type: bool
+      returned: always
+      sample: true
+    membership_review_enabled:
+      description: Review project members every quarter. Empty follows the organization.
+      type: bool
+      returned: always
+      sample: true
+    customer_membership_review_enabled:
+      description: The organization's setting, followed while the project's own is empty.
       type: bool
       returned: always
       sample: true
@@ -914,6 +931,7 @@ ARGUMENT_SPEC = {
         ],
     },
     "is_industry": {"type": "bool"},
+    "membership_review_enabled": {"type": "bool"},
     "image": {"type": "str"},
     "kind": {"type": "str", "choices": ["default", "course", "public"]},
     "staff_notes": {"type": "str"},
@@ -950,6 +968,7 @@ RUNNER_CONTEXT = {
         "image",
         "is_industry",
         "kind",
+        "membership_review_enabled",
         "name",
         "oecd_fos_2007_code",
         "science_sub_domain",
@@ -973,6 +992,7 @@ RUNNER_CONTEXT = {
         "image",
         "is_industry",
         "kind",
+        "membership_review_enabled",
         "name",
         "oecd_fos_2007_code",
         "science_sub_domain",

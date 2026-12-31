@@ -17,7 +17,7 @@ DOCUMENTATION = """
 ---
 module: customer
 short_description: Manage customer resources.
-description: 'When the resource already exists, the following fields can be updated: abbreviation, access_subnets, accounting_start_date, address, agreement_number, allow_project_invitations_before_start, apartment_nr, archived, backend_id, bank_account, bank_name, blocked, city, contact_details, country, default_tax_percent, description, display_billing_info_in_projects, domain, email, grace_period_days, homepage, house_nr, household, image, invoice_emails, is_private_person, latitude, longitude, max_service_accounts, name, native_name, notification_emails, parish, phone_number, postal, project_billing_visibility, project_metadata_checklist, project_slug_template, registration_code, slug, sponsor_number, state, street, user_affiliations, user_assurance_levels, user_email_patterns, user_identity_sources, user_nationalities, user_organization_types, vat_code.'
+description: 'When the resource already exists, the following fields can be updated: abbreviation, access_subnets, accounting_start_date, address, agreement_number, allow_project_invitations_before_start, apartment_nr, archived, backend_id, bank_account, bank_name, blocked, city, contact_details, country, default_tax_percent, description, display_billing_info_in_projects, domain, email, grace_period_days, homepage, house_nr, household, image, invoice_emails, is_private_person, latitude, longitude, max_service_accounts, membership_review_emails, membership_review_enabled, membership_review_popup, name, native_name, notification_emails, parish, phone_number, postal, project_billing_visibility, project_metadata_checklist, project_slug_template, registration_code, slug, sponsor_number, state, street, user_affiliations, user_assurance_levels, user_email_patterns, user_identity_sources, user_nationalities, user_organization_types, vat_code.'
 author: Waldur Team
 options:
   access_token:
@@ -116,6 +116,18 @@ options:
     type: bool
     required: false
     description: When enabled, project invitations are sent and can be accepted before the project's start date. Turning this on sends invitations that are already waiting. Turning it off does not withdraw invitations already sent. Resource orders still wait for the start date. An invitation sent early stays valid until the invitation lifetime has passed after the start date.
+  membership_review_enabled:
+    type: bool
+    required: false
+    description: Every quarter, the people who may remove members of a project confirm who still belongs to it. A project's own setting wins.
+  membership_review_popup:
+    type: bool
+    required: false
+    description: Show a due membership review as a pop-up when a reviewer opens the project, once per session.
+  membership_review_emails:
+    type: bool
+    required: false
+    description: Email reviewers when a membership review is due and when it is overdue.
   user_email_patterns:
     type: list
     required: false
@@ -536,6 +548,9 @@ EXAMPLES = """
       project_metadata_checklist: a1b2c3d4-e5f6-7890-abcd-ef1234567890
       grace_period_days: 123
       allow_project_invitations_before_start: true
+      membership_review_enabled: true
+      membership_review_popup: true
+      membership_review_emails: alice@example.com
       user_email_patterns:
       - alice@example.com
       user_affiliations:
@@ -600,6 +615,9 @@ EXAMPLES = """
       project_metadata_checklist: a1b2c3d4-e5f6-7890-abcd-ef1234567890
       grace_period_days: 123
       allow_project_invitations_before_start: true
+      membership_review_enabled: true
+      membership_review_popup: true
+      membership_review_emails: alice@example.com
       user_email_patterns:
       - alice@example.com
       user_affiliations:
@@ -811,6 +829,21 @@ resource:
       type: bool
       returned: always
       sample: true
+    membership_review_enabled:
+      description: Every quarter, the people who may remove members of a project confirm who still belongs to it. A project's own setting wins.
+      type: bool
+      returned: always
+      sample: true
+    membership_review_popup:
+      description: Show a due membership review as a pop-up when a reviewer opens the project, once per session.
+      type: bool
+      returned: always
+      sample: true
+    membership_review_emails:
+      description: Email reviewers when a membership review is due and when it is overdue.
+      type: bool
+      returned: always
+      sample: alice@example.com
     user_email_patterns:
       description: A list of user email patterns items.
       type: list
@@ -1273,6 +1306,9 @@ ARGUMENT_SPEC = {
     "project_metadata_checklist": {"type": "str"},
     "grace_period_days": {"type": "int"},
     "allow_project_invitations_before_start": {"type": "bool"},
+    "membership_review_enabled": {"type": "bool"},
+    "membership_review_popup": {"type": "bool"},
+    "membership_review_emails": {"type": "bool"},
     "user_email_patterns": {"type": "list"},
     "user_affiliations": {"type": "list"},
     "user_identity_sources": {"type": "list"},
@@ -1607,6 +1643,9 @@ RUNNER_CONTEXT = {
         "latitude",
         "longitude",
         "max_service_accounts",
+        "membership_review_emails",
+        "membership_review_enabled",
+        "membership_review_popup",
         "name",
         "native_name",
         "notification_emails",
@@ -1661,6 +1700,9 @@ RUNNER_CONTEXT = {
         "latitude",
         "longitude",
         "max_service_accounts",
+        "membership_review_emails",
+        "membership_review_enabled",
+        "membership_review_popup",
         "name",
         "native_name",
         "notification_emails",
