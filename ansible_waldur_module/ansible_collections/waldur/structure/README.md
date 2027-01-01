@@ -8,7 +8,7 @@ Reference modules using their Fully Qualified Collection Name (FQCN), for exampl
 
 ## License
 
-Copyright (C) 2026 OpenNode OÜ
+Copyright (C) 2027 OpenNode OÜ
 
 This collection is free software: you can redistribute it and/or modify it under the terms of the
 GNU General Public License as published by the Free Software Foundation, either version 3 of the

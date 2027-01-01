@@ -285,7 +285,7 @@ resource:
       description: Skip creation of default router
       type: bool
       returned: always
-      sample: false
+      sample: true
     is_managed:
       description: 'False for an OpenStack project that Waldur does not manage but that shares networks with managed tenants. Waldur only reads such a project: it holds no credentials for it and never provisions, pulls with tenant credentials, bills or deletes it.'
       type: bool
