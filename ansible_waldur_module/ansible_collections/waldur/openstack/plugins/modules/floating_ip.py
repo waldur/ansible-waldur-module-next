@@ -76,6 +76,18 @@ options:
     description:
     - Optional router to use for external network detection
     - This attribute cannot be updated.
+  dns_name:
+    type: str
+    required: false
+    description:
+    - Host label Neutron publishes the address under, in the zone named dns_domain. Set when the floating IP is created.
+    - This attribute cannot be updated.
+  dns_domain:
+    type: str
+    required: false
+    description:
+    - Designate zone, with its trailing dot, in which Neutron publishes dns_name. Set when the floating IP is created.
+    - This attribute cannot be updated.
   description:
     type: dict
     required: false
@@ -96,6 +108,8 @@ EXAMPLES = """
       api_url: https://waldur.example.com
       tenant: Tenant name or UUID
       router: https://api.example.com/api/router/a1b2c3d4-e5f6-7890-abcd-ef1234567890/
+      dns_name: string-value
+      dns_domain: string-value
 - name: Remove an existing OpenStack floating IP
   hosts: localhost
   tasks:
@@ -307,6 +321,16 @@ resource:
           type: str
           returned: always
           sample: string-value
+    dns_name:
+      description: Host label Neutron publishes the address under, in the zone named dns_domain. Set when the floating IP is created.
+      type: str
+      returned: always
+      sample: string-value
+    dns_domain:
+      description: Designate zone, with its trailing dot, in which Neutron publishes dns_name. Set when the floating IP is created.
+      type: str
+      returned: always
+      sample: string-value
     marketplace_offering_uuid:
       description: Marketplace offering UUID
       type: str
@@ -417,6 +441,8 @@ ARGUMENT_SPEC = {
     "customer": {"type": "str"},
     "project": {"type": "str"},
     "router": {"type": "str"},
+    "dns_name": {"type": "str"},
+    "dns_domain": {"type": "str"},
     "description": {"type": "dict"},
 }
 
@@ -435,7 +461,7 @@ RUNNER_CONTEXT = {
     "update_path": None,
     "retrieve_path": "/api/openstack-floating-ips/{uuid}/",
     "required_for_create": [],
-    "model_param_names": ["router"],
+    "model_param_names": ["dns_domain", "dns_name", "router"],
     "path_param_maps": {"create": {"uuid": "tenant"}},
     "update_fields": [],
     "update_actions": {

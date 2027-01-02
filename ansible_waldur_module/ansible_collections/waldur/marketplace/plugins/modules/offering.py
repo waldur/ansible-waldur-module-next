@@ -658,6 +658,7 @@ EXAMPLES = """
         storage_mode: fixed
         snapshot_size_limit_gb: 123
         lbaas_enabled: true
+        dns_enabled: true
         usage_poll_interval_minutes: 123
         instance_metrics_enabled: true
         instance_metrics:
@@ -904,6 +905,7 @@ EXAMPLES = """
         storage_mode: fixed
         snapshot_size_limit_gb: 123
         lbaas_enabled: true
+        dns_enabled: true
         usage_poll_interval_minutes: 123
         instance_metrics_enabled: true
         instance_metrics:
@@ -2112,6 +2114,11 @@ resource:
           sample: 123
         lbaas_enabled:
           description: If True, Octavia LBaaS (load balancers) is intended to be available for tenants from this offering.
+          type: bool
+          returned: always
+          sample: true
+        dns_enabled:
+          description: If True, Designate DNS zones are intended to be available for tenants from this offering.
           type: bool
           returned: always
           sample: true

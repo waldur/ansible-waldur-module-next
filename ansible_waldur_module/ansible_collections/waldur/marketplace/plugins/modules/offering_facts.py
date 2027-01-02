@@ -1303,6 +1303,11 @@ resources:
           type: bool
           returned: always
           sample: true
+        dns_enabled:
+          description: If True, Designate DNS zones are intended to be available for tenants from this offering.
+          type: bool
+          returned: always
+          sample: true
         usage_poll_interval_minutes:
           description: 'Interval in minutes between usage polling for this offering (default: 60)'
           type: int
